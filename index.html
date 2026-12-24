@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta name="google-site-verification" content="VhzOsg1ARsMDDziTeFzk-hUpq2bU4fE3v0kcWkXG8TM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RentARead — оренда паперових книг</title>
@@ -745,7 +744,8 @@ footer .logo{background:#F6EEE3}
         <div class="field"><label for="ofAuthor">Автор</label><input id="ofAuthor" maxlength="200"><div class="msg">Напиши автора</div></div>
         <div class="field"><label for="ofGenre">Жанр (необов’язково)</label><input id="ofGenre" maxlength="100" list="ofGenres" placeholder="Проза, нон-фікшн, підручник"><datalist id="ofGenres"></datalist></div>
         <div class="field"><label for="ofPrice">Ціна в магазині, грн</label><input id="ofPrice" type="number" inputmode="numeric" min="1" max="99999"><div class="msg">Вкажи ціну нової книги, від неї рахуємо заставу</div></div>
-        <div class="field wide"><label for="ofCond">Стан книги</label><select id="ofCond"><option value="">Обери стан</option><option>Нова</option><option>Як нова</option><option>Добра</option><option>Помітні сліди читання</option></select><div class="msg">Обери стан книги</div></div>
+        <div class="field"><label for="ofLang">Мова книги</label><select id="ofLang"><option value="">Обери мову</option><option>Українська</option><option>Англійська</option><option>Польська</option><option>Угорська</option><option>Словацька</option><option>Чеська</option><option>Німецька</option><option>Французька</option><option>Інша</option></select><div class="msg">Обери мову книги</div></div>
+        <div class="field"><label for="ofCond">Стан книги</label><select id="ofCond"><option value="">Обери стан</option><option>Нова</option><option>Як нова</option><option>Добра</option><option>Помітні сліди читання</option></select><div class="msg">Обери стан книги</div></div>
         <div class="field wide"><label for="ofAbout">Про книгу (необов’язково)</label><textarea id="ofAbout" rows="4" maxlength="2000" placeholder="Про що вона, чи є підписи, потертості, заломи"></textarea></div>
         <div class="field wide" id="ofPhotos"></div>
         <div class="field"><label for="ofCity">Місто, де передаватимеш</label><input id="ofCity" maxlength="100" autocomplete="address-level2"><div class="msg">Напиши місто</div></div>
@@ -1212,14 +1212,15 @@ function drawGrid() {
     const n = s.d ? daysUntil(s.d) : 999;
     return (fStatus === 'all' || (fStatus === 'now' ? n === 0 : n <= 7))
       && (fGenre === 'all' || main.genre === fGenre)
-      && (!q || all.some(b => flat(b.title + ' ' + b.author + ' ' + b.genre + ' ' + cityOf(b)).includes(q)));
+      && (!q || all.some(b => flat(b.title + ' ' + b.author + ' ' + b.genre + ' ' + (b.lang || '') + ' ' + cityOf(b)).includes(q)));
   });
+  const langs = here => [...new Set(here.map(b => String(b.lang || '').trim()).filter(Boolean))];
   const cond = here => [...new Set(here.map(b => String(b.cond || '').trim()).filter(Boolean))];
   const key = { soon: x => x.s.d ? daysUntil(x.s.d) : 999, cheap: x => Math.min(...x.here.filter(hasPrice).map(b => rentOf(b, 14))), new: x => -Math.max(...x.all.map(b => Number(b.year) || 0)) };
   list.sort((a, c) => (key[sort](a) - key[sort](c)) || 0);
   const items = list.length ? list.map(({ b, s, all, here, face, main }) => { const ok = hasPrice(b); return `<article class="book">
       <button class="cv" type="button" data-open="${b.id}" aria-label="${ok ? 'Забронювати' : 'Про книгу'} «${esc(main.title)}»"><span class="pill${s.wait ? ' wait' : s.free ? '' : ' busy'}">${esc(s.pill)}</span>${cover(face)}</button>
-      <div><h3>${esc(main.title)}</h3><div class="au">${esc(main.author)}</div><div class="ge">${esc(main.genre)}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div><div class="place">${whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all)}</div></div>
+      <div><h3>${esc(main.title)}</h3><div class="au">${esc(main.author)}</div><div class="ge">${esc(main.genre)}${langs(here).length ? ` · Мова: ${esc(langs(here).join(' / ').toLowerCase())}` : ''}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div><div class="place">${whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all)}</div></div>
       <div class="pr">${ok ? priceLines(here) : '<span class="dep">Ціну уточнюємо</span>'}</div>
       ${s.free ? '' : `<div class="when">${s.d ? 'Доступна з ' + s.d.getDate() + ' ' + MSH[s.d.getMonth()] : 'Дати уточнюй у нас'}</div>`}
       <button class="btn ${ok && s.free && !s.soon ? 'main' : 'ghost'}" type="button" data-open="${b.id}">${!ok ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>
@@ -1411,7 +1412,7 @@ function drawCopies() {
   const who = b => b.owner ? 'Власник: ' + b.owner : 'RentARead';
   const twin = b => { const same = copiesOf(cur).filter(x => sameCity(cityOf(x), cityOf(b)) && who(x) === who(b)); return same.length > 1 ? `, примірник ${same.indexOf(b) + 1}` : ''; };
   put('#copyBox', `<h4>Де забрати книгу</h4><p class="sub">Обери місто й примірник. У кожного свої фото, дати й ціна.</p><div class="radio copies" role="radiogroup" aria-label="Примірник книги">`
-    + list.map(b => `<label><input type="radio" name="copy" value="${b.id}"${b === cur ? ' checked' : ''}><span><b>${esc(cityOf(b))}</b><small>${esc(who(b) + twin(b))}</small><small>${esc(status(b).pill)}</small><small>${hasPrice(b) ? `${rentOf(b, period)} грн за ${period} ${dayWord(period)}, застава ${depositOf(b)} грн` : 'Ціну уточнюємо'}</small></span></label>`).join('') + '</div>');
+    + list.map(b => `<label><input type="radio" name="copy" value="${b.id}"${b === cur ? ' checked' : ''}><span><b>${esc(cityOf(b))}</b><small>${esc(who(b) + twin(b))}</small>${b.lang && list.some(x => x.lang !== b.lang) ? `<small>Мова: ${esc(b.lang.toLowerCase())}</small>` : ''}<small>${esc(status(b).pill)}</small><small>${hasPrice(b) ? `${rentOf(b, period)} грн за ${period} ${dayWord(period)}, застава ${depositOf(b)} грн` : 'Ціну уточнюємо'}</small></span></label>`).join('') + '</div>');
 }
 $('#copyBox').addEventListener('change', e => {
   const b = books.find(x => x.id === +e.target.value); if (!b || b === cur) return;
@@ -1435,7 +1436,7 @@ function drawBook() {
     <div class="thumbs">${pics.map((u, k) => `<button type="button" data-t="${k}" class="${k ? '' : 'on'}" aria-label="Фото ${k + 1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
   $('#bkText').innerHTML = `<span class="pill${s.wait ? ' wait' : s.free ? '' : ' busy'}">${esc(s.pill)}</span>
     <h3 id="bkTitle">${esc(cur.title)}</h3><div class="au">${esc(cur.author)}</div>
-    <div class="facts">${[placeOf(cur), cur.genre, cur.cond && 'Стан: ' + String(cur.cond).toLowerCase(), cur.pages && cur.pages + ' с.', cur.year, cur.bookPrice && 'У магазині ≈ ' + cur.bookPrice + ' грн'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <div class="facts">${[placeOf(cur), cur.genre, cur.lang && 'Мова: ' + String(cur.lang).toLowerCase(), cur.cond && 'Стан: ' + String(cur.cond).toLowerCase(), cur.pages && cur.pages + ' с.', cur.year, cur.bookPrice && 'У магазині ≈ ' + cur.bookPrice + ' грн'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
     ${cur.about ? `<h4>${cur.owner ? 'Про книгу та її стан' : 'Про книгу'}</h4><div class="about">${paras(cur.about)}</div>` : ''}
     <h2 class="bk-book">Забронювати</h2>`;
   const ok = hasPrice(cur); $('#bkFlow').classList.toggle('noprice', !ok); $('#noPrice').hidden = ok;
@@ -1961,7 +1962,7 @@ async function sendOnce(data) {
   } catch { return { ok: false, error: 'network' }; } finally { clearTimeout(tm); }
 }
 const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-{ const form = $('#own-form'), F = { title:'#ofTitle', author:'#ofAuthor', genre:'#ofGenre', price:'#ofPrice', about:'#ofAbout', cond:'#ofCond', city:'#ofCity', name:'#ofName', mail:'#ofMail', contact:'#ofContact' };
+{ const form = $('#own-form'), F = { title:'#ofTitle', author:'#ofAuthor', genre:'#ofGenre', price:'#ofPrice', about:'#ofAbout', lang:'#ofLang', cond:'#ofCond', city:'#ofCity', name:'#ofName', mail:'#ofMail', contact:'#ofContact' };
   const photos = photoPicker($('#ofPhotos'), 'Фото книги: перші три обов’язкові'); let key = newKey(), wait = false;
   const val = k => $(F[k]).value.trim();
   Object.values(F).forEach(i => $(i).addEventListener('input', () => $(i).closest('.field').classList.remove('err')));
@@ -1970,12 +1971,12 @@ const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (wait) return;
     if (!photos.ready()) { toast('Зачекай, фото ще готуються'); return; }
-    const c = val('contact'), bad = { title: !val('title'), author: !val('author'), price: !(Number(val('price')) >= 1 && Number(val('price')) < 100000), cond: !val('cond'), city: !val('city'), name: !val('name'), mail: !mailOk(val('mail')),
+    const c = val('contact'), bad = { title: !val('title'), author: !val('author'), price: !(Number(val('price')) >= 1 && Number(val('price')) < 100000), lang: !val('lang'), cond: !val('cond'), city: !val('city'), name: !val('name'), mail: !mailOk(val('mail')),
       contact: !(phoneOk(c) || /^[\w.]{1,30}$/.test(igNick(c)) && /[a-z_]/i.test(igNick(c))) };
     Object.keys(bad).forEach(k => $(F[k]).closest('.field').classList.toggle('err', bad[k]));
     const picsOk = photos.ok(), agree = TICKS.every(i => $(i).checked); TICKS.forEach(i => $(i + 'Box').classList.toggle('err', !$(i).checked));
     if (Object.values(bad).some(Boolean) || !picsOk || !agree) {
-      const first = form.querySelector('.err'); first.scrollIntoView({ block:'center' }); first.querySelector('input,textarea')?.focus({ preventScroll:true });
+      const first = form.querySelector('.err'); first.scrollIntoView({ block:'center' }); first.querySelector('input,textarea,select')?.focus({ preventScroll:true });
       toast(!agree && picsOk && !Object.values(bad).some(Boolean) ? 'Постав обидві галочки' : 'Заповни виділені поля'); return;
     }
     const btn = $('#ofSend'), label = btn.textContent; wait = true; btn.textContent = `Надсилаємо фото, ${photoSize(photos.list())}…`; btn.setAttribute('aria-busy', 'true'); $('#ofMsg').innerHTML = '';
@@ -1985,7 +1986,7 @@ const newKey = () => Date.now().toString(36) + Math.random().toString(36).slice(
     wait = false; btn.textContent = label; btn.removeAttribute('aria-busy');
     if (j && j.ok && j.id) {
       $('#ofMsg').innerHTML = `<div class="alert okk">Книгу «${esc(data.title)}» отримано, номер заявки ${esc(j.id)}. Ми перевіримо її й напишемо на ${esc(data.mail)}. Можеш одразу додати наступну.</div>`;
-      ['title', 'author', 'genre', 'price', 'about', 'cond'].forEach(k => { $(F[k]).value = ''; });
+      ['title', 'author', 'genre', 'price', 'about', 'lang', 'cond'].forEach(k => { $(F[k]).value = ''; });
       photos.reset(); key = newKey();
     } else $('#ofMsg').innerHTML = `<div class="alert">${j && j.error === 'too_many' ? 'Забагато заявок поспіль. Спробуй за годину.' : 'Не вдалося надіслати. Нічого не зникло: спробуй ще раз або напиши нам у ' + WRITE + '.'}</div>`;
   });
