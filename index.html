@@ -263,7 +263,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .sum .tot{border-top:1.5px dashed var(--line);padding-top:10px;font-size:1.15rem;font-weight:800}
 .sum .tot span{color:var(--ink)}
 .send>*{pointer-events:auto}
-.send{position:sticky;bottom:0;z-index:3;pointer-events:none;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 4px;display:grid;gap:8px}
+.send{position:sticky;bottom:0;z-index:3;pointer-events:none;background:linear-gradient(transparent,var(--bg) 14px);padding:16px 0 max(18px,env(safe-area-inset-bottom));display:grid;gap:8px}
 .send .btn{width:100%;min-height:56px;font-size:1.05rem}
 .send-note{text-align:center;font-size:.82rem;color:var(--muted)}
 .done{display:none;text-align:center;gap:12px;justify-items:center;padding:20px 0}
@@ -313,8 +313,8 @@ header .logo span,.logo span{color:#F07A1A}
 .eco-cards .step .n svg{width:22px;height:22px}
 /* ---------- сторінка книги на весь екран ---------- */
 .scrim{display:none}
-.sheet{position:fixed;inset:0;z-index:61;height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);transform:translateX(100%);pointer-events:none;visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
-.sheet.on{transform:none;pointer-events:auto;visibility:visible;transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:fixed;inset:0;z-index:61;height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);transform:translateX(100%);pointer-events:none;visibility:hidden;transition:transform .2s ease-out,visibility 0s .2s}
+.sheet.on{transform:none;pointer-events:auto;visibility:visible;transition:transform .2s ease-out}
 .sh-top{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px 18px;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);pointer-events:auto}
 .sh-top .back{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;padding:9px 14px 9px 10px;background:var(--card);color:var(--ink)}
 .sh-top .back svg{width:18px;height:18px}
@@ -546,7 +546,7 @@ footer .logo span{color:#F07A1A}
 /* ---------- підпункти в меню ---------- */
 .nav-dd{position:relative;display:flex}
 .nav-dd>a{display:inline-flex;align-items:center;gap:4px}
-.nav-dd>a svg{width:14px;height:14px;transition:transform .2s}
+.nav-dd>a svg{flex:none;width:14px;height:14px;transition:transform .2s}
 .nav-sub{position:absolute;top:100%;left:0;min-width:250px;padding:6px;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -20px rgba(46,26,16,.35);display:grid;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility 0s .15s;z-index:50}
 .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .nav-sub a{padding:9px 12px;border-radius:4px;white-space:nowrap}
@@ -599,7 +599,7 @@ footer .logo{background:#F6EEE3}
 .burger{display:none;width:44px;height:44px;border-radius:4px;border:1px solid var(--line);background:var(--card);place-items:center;color:var(--ink);flex:none}
 .burger svg{width:22px;height:22px}
 @media(max-width:1079px){.burger{display:grid}}
-.mnav{display:grid;margin:0;gap:0;padding:6px 18px 14px;border-top:1px solid var(--line);background:var(--bg);max-height:calc(100dvh - 70px);overflow:auto}
+.mnav{position:absolute;top:100%;left:0;right:0;border-bottom:1px solid var(--line);display:grid;margin:0;gap:0;padding:6px 18px 14px;border-top:1px solid var(--line);background:var(--bg);max-height:calc(100dvh - 70px);overflow:auto}
 .mnav[hidden]{display:none}
 .mnav a{padding:12px 4px;text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
 .mnav a.sub{padding-left:20px;font-weight:500;color:var(--muted)}
@@ -638,13 +638,19 @@ footer .logo{background:#F6EEE3}
 .mg-sub[hidden]{display:none}
 .mg-sub a{border-bottom:0;padding:10px 4px 10px 20px}
 /* торбинка */
+[hidden]{display:none!important}
+button:active:not(:disabled),.btn:active{transition:none}
+.sheet,.book{contain:layout style}
 .bag{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
 .bag[hidden]{display:none}
 .bag svg{width:22px;height:22px}
 .bag-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#B5622A;color:#fff;font-size:.75rem;font-weight:700;line-height:20px;text-align:center}
 .sh-top .bag{justify-self:end}
 @media(max-width:899px){.sheet .sh-top{grid-template-columns:auto 1fr auto}.sh-top #cartLogo{justify-self:end}}
-@media(max-width:479px){header .bag{margin-left:auto}header .bag:not([hidden])+.burger{margin-left:0}}
+header .bag{margin-left:auto}header .bag:not([hidden])+.burger{margin-left:0}
+/* порожня торбинка: «Обрати книгу»; щойно є книга, на її місці торбинка */
+@media(min-width:480px){body.hasbag #hdPick,body:not(.hasbag) header .bag{display:none}}
+nav>.nav-dd:last-child .nav-sub{left:auto;right:0}
 .send.two{grid-template-columns:1fr 1fr}
 .send.two .btn{padding-left:8px;padding-right:8px}
 .cart .grp{display:grid;gap:0;background:var(--card);border-radius:6px;padding:16px 18px}
@@ -669,12 +675,13 @@ header .bag{display:flex;align-items:center;justify-content:center;gap:8px;font-
 header .bag[hidden]{display:none}
 .bag-n:empty{display:none}
 .bag-t{display:none}
-@media(min-width:480px) and (max-width:1079px),(min-width:1440px){header .bag{width:auto;padding:0 14px}header .bag-t{display:inline}}
-@media(min-width:1080px) and (max-width:1439px){header .wrap>.btn.main{display:none}header .bag{margin-left:auto}}
-@media(min-width:1080px) and (max-width:1279px){header nav{font-size:.94rem;gap:0}header nav>.nav-dd>a,header nav>a{padding:8px}}
+@media(min-width:480px) and (max-width:1079px),(min-width:1280px){header .bag{width:auto;padding:0 14px}header .bag-t{display:inline}}
+@media(min-width:1080px){header .bag{margin-left:10px;border-color:#4A2C1D;background:#4A2C1D;color:#fff}}
+@media(min-width:1280px){header .wrap{gap:8px}header nav>.nav-dd>a,header nav>a{padding:8px 7px}}
+@media(min-width:1080px) and (max-width:1279px){header nav{font-size:.9rem;gap:0}header nav>.nav-dd>a,header nav>a{padding:8px 6px;gap:3px}header .btn{padding:0 12px;font-size:.92rem}header .logo{font-size:1.35rem;gap:8px}header .logo svg{width:36px;height:36px}}
 @media(max-width:359px){.bagbar svg{display:none}}
 .inbag{margin-top:8px;padding:6px 10px;border-radius:4px;background:var(--ok-bg);color:var(--ok);font-size:.84rem;font-weight:700;line-height:1.35}
-.bagbar{position:fixed;left:50%;bottom:14px;z-index:39;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border:0;border-radius:6px;background:#3B2418;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 28px rgba(46,26,16,.35)}
+.bagbar{position:fixed;left:50%;bottom:14px;z-index:39;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border:0;border-radius:6px;background:#3B2418;color:#fff;font:inherit;text-align:left;cursor:pointer}
 .bagbar[hidden],body.lock .bagbar{display:none}
 .bagbar svg{width:24px;height:24px;flex:none}
 .bagbar>span{flex:1;min-width:0}
@@ -696,7 +703,7 @@ body.lock .toast{bottom:92px}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="RentARead, на початок"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(0.0 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(16.36 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(32.73 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(49.09 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(65.45 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(81.82 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(98.18 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(114.55 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(130.91 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(147.27 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(163.64 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(180.0 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(196.36 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(212.73 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(229.09 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(245.45 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(261.82 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(278.18 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(294.55 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(310.91 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(327.27 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(343.64 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><circle cx="50" cy="50" r="19" fill="#2E1A10"/><circle cx="50" cy="50" r="16" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="13" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="7.5" fill="#F07A1A"/><circle cx="50" cy="50" r="2.2" fill="#FFF3E6"/></svg><b>Rent<span>A</span>Read</b></a>
     <nav aria-label="Розділи"><div class="nav-dd"><a href="#catalog">Каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#lib">Кругла бібліотека</a><a href="#cat-search">Пошук і жанри</a><a href="#grid">Усі книги</a></div></div><div class="nav-dd"><a href="#how">Як це працює <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#how-1">Обираєш книгу й дати</a><a href="#how-2">Натискаєш «Замовити»</a><a href="#how-3">Оплачуєш оренду й заставу</a><a href="#how-4">Читаєш і повертаєш</a></div></div><div class="nav-dd"><a href="#prices">Ціни й умови <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#tiers">Тарифи</a><a href="#rule-deposit">Застава</a><a href="#rule-extend">Продовження</a><a href="#rule-delivery">Передача й доставка</a><a href="#rule-loss">Втрата або псування</a></div></div><div class="nav-dd"><a href="#owners">Здати книгу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#own-how">Як працює гарантія</a><a href="#own-photos">Фото до і після</a><a href="#own-calc">Скільки можна заробити</a><a href="#own-form">Додати книгу</a></div></div><div class="nav-dd"><a href="#eco">Читай свідомо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#eco">Одна книга, багато читачів</a><a href="#eco-sdg">Цілі сталого розвитку ООН</a><a href="#eco-how">Як ми це робимо</a><a href="#eco-why">Чому це важливо</a></div></div><div class="nav-dd"><a href="#about" lang="en">About us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub" lang="en"><a href="#about">Who we are</a><a href="#about-facts">Key facts</a></div></div><div class="nav-dd"><a href="#faq">Питання <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#faq">Часті питання</a><a href="#faq-wear">Знос і псування</a><a href="#faq-extend">Як продовжити оренду</a><a href="#privacy">Конфіденційність</a></div></div></nav>
-    <a class="btn main" href="#catalog">Обрати книгу</a>
+    <a class="btn main" id="hdPick" href="#catalog">Обрати книгу</a>
     <button class="bag" type="button" data-bag hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg><span class="bag-t">Торбинка</span><span class="bag-n"></span></button>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -1379,13 +1386,14 @@ function buildLib() {
   L.els = [...$('#ring').querySelectorAll('.bk')]; L.active = -1;
 }
 function drawLib() {
+  L.drawn = L.rot;
   $('#ring').style.transform = `translateZ(620px) rotateY(${L.rot}deg)`;
   let best = null, bestD = 999;
   L.els.forEach(el => {
     const a = +el.dataset.a, rel = lnorm(a + L.rot);
     if (Math.abs(rel) > 75) { el.style.visibility = 'hidden'; return; }
     el.style.visibility = '';
-    const br = (1 - Math.abs(rel) / 115).toFixed(2);
+    const br = (Math.round((1 - Math.abs(rel) / 115) * 20) / 20).toFixed(2); // рідші зміни яскравості, менше роботи телефону
     if (el._r !== L.R) { el._r = L.R; el.style.transform = `rotateY(${a}deg) translateZ(${-L.R}px) translateY(${el.dataset.y}px)`; }
     if (el._b !== br) { el._b = br; el.style.filter = `brightness(${br})`; }
     if (el.dataset.row === '1' && Math.abs(rel) < bestD) { bestD = Math.abs(rel); best = +el.dataset.id; }
@@ -1412,11 +1420,13 @@ const lActive = () => lVis && !document.hidden && !document.body.classList.conta
 function lframe() {
   lRaf = 0; if (!lActive()) return;
   if (L.target !== null) { const d = L.target - L.rot; L.rot += d * .12; if (Math.abs(d) < .05) { L.rot = L.target; L.target = null; } }
-  else if (L.idle > 0) L.idle--;
+  else if (L.idle > 0) { L.idle--; if (L.drawn === L.rot) { lRaf = requestAnimationFrame(lframe); return; } }
   else if (!LRM) L.rot += .05;
   else { drawLib(); return; }
   drawLib(); lRaf = requestAnimationFrame(lframe);
 }
+// торкнулися будь-чого на сторінці: бібліотека на мить завмирає, щоб кнопка спрацювала одразу
+addEventListener('pointerdown', () => { if (L.target === null) L.idle = Math.max(L.idle, 60); }, { passive:true, capture:true });
 function lWake() { if (!lRaf && lActive()) lRaf = requestAnimationFrame(lframe); }
 new IntersectionObserver(es => { lVis = es.some(e => e.isIntersecting); lWake(); }).observe($('#lib'));
 document.addEventListener('visibilitychange', lWake);
@@ -1457,7 +1467,7 @@ const HINTS = {
 function openSheet(id) {
   cur = books.find(b => b.id === id); if (!cur) return;
   lastFocus = document.activeElement; pickEnd = false; hintKey = 'start';
-  hideCart(); homeForm();
+  hideCart(false); homeForm();
   // книга вже в торбинці: відкриваємо з її датами
   const mine = cartItem(cur), day = mine && dayOf(mine.from), kept = mine && fits(cur, day, mine.days);
   if (kept) period = mine.days;
@@ -1468,8 +1478,8 @@ function openSheet(id) {
   $('#bkFlow').hidden = false; $('#done').classList.remove('on');
   drawCopies(); drawSeg(); drawCal(); drawSum();
   $('#pickMsg').innerHTML = start ? '' : noDates();
-  sheet.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('lock'); setInert();
-  sheet.scrollTop = 0; setTimeout(() => sheet.focus({ preventScroll:true }), 50);
+  sheet.classList.add('on'); scrim.classList.add('on'); document.body.classList.add('lock'); setInertSoon(sheet);
+  toTop(sheet); setTimeout(() => { if (sheet.classList.contains('on') && !sheet.contains(document.activeElement)) sheet.focus({ preventScroll:true }); }, 230);
   if (location.hash !== '#book-' + id) hist('pushState', { book: id }, '', '#book-' + id);
 }
 const noDates = () => `<div class="alert">У найближчі місяці вільних дат немає. Напиши нам у ${WRITE}, і ми підкажемо, коли книга звільниться.</div>`;
@@ -1533,7 +1543,7 @@ const dayOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new 
 const cartItem = b => basketOn && b.key ? cart.find(x => x.key === b.key) : null;
 const ordersWord = n => n % 10 >= 1 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'замовлення' : 'замовлень';
 const spanText = (from, days) => `${nice(from)} – ${nice(add(from, days - 1))}`;
-function saveCart() { try { cart.length ? localStorage.setItem('rr_cart', JSON.stringify(cart)) : localStorage.removeItem('rr_cart'); } catch (e) {} drawBag(); drawGrid(); }
+function saveCart() { try { cart.length ? localStorage.setItem('rr_cart', JSON.stringify(cart)) : localStorage.removeItem('rr_cart'); } catch (e) {} drawBag(); gridSoon(); }
 function cartDrop(list) { const n = cart.length; cart = cart.filter(x => !list.some(b => b.key === x.key)); if (cart.length !== n) saveCart(); }
 function drawBag() {
   document.querySelectorAll('[data-bag]').forEach(b => {
@@ -1615,15 +1625,15 @@ function openCart(push = true) {
   const fromBook = sheet.classList.contains('on');
   $('#cartForm').append($('#flowForm')); $('#flowH').textContent = 'Як отримати';
   $('#cartTop').innerHTML = ''; $('#toast').classList.remove('show');
-  if (fromBook) hideSheet();
-  cartBox.classList.add('on'); document.body.classList.add('lock'); setInert(); drawCart();
-  cartBox.scrollTop = 0; setTimeout(() => { if (cartOn()) cartBox.focus({ preventScroll:true }); }, 50);
+  if (fromBook) hideSheet(false);
+  cartBox.classList.add('on'); document.body.classList.add('lock'); setInertSoon(cartBox); drawCart();
+  toTop(cartBox); setTimeout(() => { if (cartOn() && !cartBox.contains(document.activeElement)) cartBox.focus({ preventScroll:true }); }, 230);
   if (push && location.hash !== CART_HASH) hist('pushState', { cart: 1 }, '', CART_HASH);
 }
-function hideCart() {
+function hideCart(focus = true) {
   if (!cartOn()) return;
-  cartBox.classList.remove('on'); document.body.classList.remove('lock'); setInert(); homeForm();
-  if (cartBack && cartBack.isConnected && !cartBack.closest('[inert]')) cartBack.focus({ preventScroll:true });
+  cartBox.classList.remove('on'); document.body.classList.remove('lock'); if (focus) setInert(); homeForm();
+  if (focus && cartBack && cartBack.isConnected && !cartBack.closest('[inert]')) cartBack.focus({ preventScroll:true });
 }
 function closeCart() {
   if (!cartOn()) return;
@@ -1718,7 +1728,7 @@ function drawBook() {
     <h2 class="bk-book">Забронювати</h2>`;
   const ok = hasPrice(cur); $('#bkFlow').classList.toggle('noprice', !ok); $('#noPrice').hidden = ok;
   $('#noPrice').innerHTML = ok ? '' : `Ціну й заставу для цього примірника ще уточнюємо, тому замовити його поки не можна. Напиши нам у ${WRITE}, і ми підкажемо, коли він буде доступний.`;
-  const tr = $('#galTrack'); tr.scrollLeft = 0;
+  const tr = $('#galTrack');
   tr.onscroll = () => { const k = Math.round(tr.scrollLeft / tr.clientWidth); if (k !== gi) { gi = k; galSync(); } };
 }
 // спершу фото для каталогу, потім фото стану від власника (без повторів, якщо це ті самі)
@@ -1767,7 +1777,16 @@ const lbx = $('#lbx');
 let li = 0;
 function lbxShow() { const p = photosOf(cur); li = (li + p.length) % p.length; lbx.querySelector('img').src = p[li]; lbx.querySelectorAll('.gal-nav').forEach(b => b.style.display = p.length > 1 ? '' : 'none'); }
 // усе, що під відкритим вікном, недоступне для клавіатури й програм читання з екрана. Викликати до переведення фокуса
+// недоступність решти сторінки для клавіатури вмикаємо після анімації, щоб дотик відгукувався одразу; вимикаємо негайно
+let inertWait = 0;
+const setInertSoon = box => { box.inert = false; clearTimeout(inertWait); inertWait = setTimeout(setInert, 230); };
+// прокрутку скидаємо, лише якщо сторінку справді гортали: зайве скидання змушує браузер перераховувати весь сайт
+const scrolled = new WeakSet();
+[sheet, cartBox].forEach(e => e.addEventListener('scroll', () => scrolled.add(e), { passive:true }));
+const toTop = e => { if (scrolled.has(e)) { e.scrollTop = 0; scrolled.delete(e); } };
+addEventListener('touchstart', () => {}, { passive:true }); // без цього iPhone не показує натискання кнопки
 function setInert() {
+  clearTimeout(inertWait);
   const on = q => $(q).classList.contains('on'), l = on('#lbx'), page = l || on('#sheet') || on('#stan') || on('#cart');
   document.querySelectorAll('body > header, body > main, body > footer').forEach(e => { e.inert = page; });
   $('#sheet').inert = l || on('#stan'); $('#stan').inert = l; $('#cart').inert = l || on('#stan') || on('#sheet');
@@ -1795,7 +1814,9 @@ document.addEventListener('keydown', e => {
   else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 });
-function hideSheet() { sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('lock'); setInert();
+function hideSheet(focus = true) { sheet.classList.remove('on'); scrim.classList.remove('on'); document.body.classList.remove('lock');
+  if (!focus) return; // одразу відкривається торбинка
+  setInert();
   // картку могли перемалювати, поки книга була відкрита: тоді фокус на нову кнопку цієї ж книги
   const back = lastFocus && lastFocus.isConnected ? lastFocus : cur && grid.querySelector(`.btn[data-open="${cur.id}"]`);
   back?.focus?.({ preventScroll:true }); }
