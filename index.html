@@ -2058,13 +2058,20 @@ function reviewForm(p) {
   });
 }
 /* ---------- кнопки з листів для RentARead: #diia?… Сторінку готує скрипт, він же перевіряє підпис посилання ---------- */
+// Запит до скрипта. Код замовлення йде як «code»: параметр «c» Google не пропускає. Читання повторюємо, бо Google іноді не відповідає з першого разу
+async function askScript(q, again = true) {
+  const v = new URLSearchParams(q); if (v.has('c')) { v.set('code', v.get('c')); v.delete('c'); }
+  try { return await (await fetch(ORDER_URL + '?' + v, { cache:'no-store' })).json(); } catch {}
+  if (!again) return null;
+  await new Promise(r => setTimeout(r, 1200)); return askScript(q, false);
+}
 async function loadAct(q) {
   const run = ++stanRun, body = $('#stBody'), go = /&go=1$/.test(q);
   body.innerHTML = `<h2 id="stH">${go ? 'Зберігаємо…' : 'Відкриваємо…'}</h2><p class="lead">Це може тривати кілька секунд.</p>`; stan.scrollTop = 0;
-  let d = null; try { d = await (await fetch(ORDER_URL + '?' + q + '&f=json', { cache:'no-store' })).json(); } catch {}
+  const d = await askScript(q + '&f=json', !go);
   if (run !== stanRun) return;
   if (!d || !d.ok) {
-    body.innerHTML = `<h2 id="stH">Немає відповіді</h2><p class="lead">${go ? 'Зміна могла вже зберегтися. Перевір поточний статус.' : 'Перевір інтернет і спробуй ще раз.'}</p><button class="btn main" type="button" id="stAgain">${go ? 'Перевірити статус' : 'Спробувати ще раз'}</button>`;
+    body.innerHTML = `<h2 id="stH">Немає відповіді</h2><p class="lead">${go ? 'Зміна могла вже зберегтися. Перевір поточний статус.' : 'Спробуй ще раз. Якщо не допоможе, зміни статус у таблиці.'}</p><button class="btn main" type="button" id="stAgain">${go ? 'Перевірити статус' : 'Спробувати ще раз'}</button>`;
     $('#stAgain').onclick = () => loadAct(q.replace(/&go=1$/, '')); return;
   }
   body.innerHTML = `<h2 id="stH">${esc(d.title)}</h2><div class="block act">${d.html}</div>`; stan.focus({ preventScroll:true });
@@ -2073,7 +2080,7 @@ async function loadAct(q) {
 async function loadStan(p) {
   const run = ++stanRun, body = $('#stBody'), say = (h, t, more = '') => { const had = body.contains(document.activeElement); body.innerHTML = `<h2 id="stH">${h}</h2><p class="lead">${t}</p>${more}`; if (had) stan.focus({ preventScroll:true }); };
   say('Відкриваємо оренду…', 'Це може тривати кілька секунд.');
-  let d = null; try { d = await (await fetch(ORDER_URL + '?' + new URLSearchParams({ action:'deal', ...p }), { cache:'no-store' })).json(); } catch {}
+  const d = await askScript({ action:'deal', ...p });
   if (run !== stanRun) return;
   if (!d) { say('Не вдалося завантажити', 'Перевір інтернет і спробуй ще раз.', '<button class="btn main" type="button" id="stAgain">Спробувати ще раз</button>'); $('#stAgain').onclick = () => loadStan(p); return; }
   if (!d.ok) { say('Посилання не працює', 'Відкрий його ще раз із листа повністю або напиши нам у ' + WRITE + '.'); return; }
