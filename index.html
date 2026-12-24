@@ -426,6 +426,26 @@ header .logo span,.logo span{color:#F07A1A}
 .rd-n span{color:var(--muted)}
 .rd-list{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .rd-list figure{margin:0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:4px;display:grid;gap:12px;align-content:space-between}
+.rt{display:flex;align-items:center;gap:5px;font-size:.92rem;margin-top:3px}
+.rt svg{width:17px;height:17px;flex:none}
+.rt path{fill:#E8862E;stroke:#B5622A;stroke-width:1.6;stroke-linejoin:round}
+.rt>span:last-child{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bk-text .rt{margin:0 0 12px;font-size:1rem}
+.bk-text .more{margin-top:14px}
+.bk-text .more .rd-list{padding-top:12px}
+.st-out{display:flex;gap:3px;margin-bottom:10px}
+.st-out svg{width:20px;height:20px}
+.st-out path,.st-row path{fill:none;stroke:#B5622A;stroke-width:1.6;stroke-linejoin:round}
+.st-out .on path,.st-row .on path{fill:#E8862E}
+.stars{border:0;padding:0;margin:0;min-width:0}
+.stars legend{font-weight:600;padding:0}
+.st-row{display:flex;gap:4px;margin:6px 0 2px -6px}
+.st-row label{position:relative;display:grid;place-items:center;width:52px;height:52px;margin:0;cursor:pointer;border-radius:4px}
+.st-row input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.st-row label:focus-within:has(:focus-visible){outline:3px solid var(--tang);outline-offset:-2px}
+.st-row svg{width:38px;height:38px}
+.stars output{display:block;min-height:1.5em;color:var(--muted)}
 .rd-list blockquote{margin:0;white-space:pre-line}
 .rd-list figcaption{color:var(--muted);font-size:.9rem}
 .how-own{margin-top:18px;color:var(--muted)}
@@ -617,6 +637,57 @@ footer .logo{background:#F6EEE3}
 .mg-sub{display:grid;padding-bottom:6px}
 .mg-sub[hidden]{display:none}
 .mg-sub a{border-bottom:0;padding:10px 4px 10px 20px}
+/* торбинка */
+.bag{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.bag[hidden]{display:none}
+.bag svg{width:22px;height:22px}
+.bag-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#B5622A;color:#fff;font-size:.75rem;font-weight:700;line-height:20px;text-align:center}
+.sh-top .bag{justify-self:end}
+@media(max-width:899px){.sheet .sh-top{grid-template-columns:auto 1fr auto}.sh-top #cartLogo{justify-self:end}}
+@media(max-width:479px){header .bag{margin-left:auto}header .bag:not([hidden])+.burger{margin-left:0}}
+.send.two{grid-template-columns:1fr 1fr}
+.send.two .btn{padding-left:8px;padding-right:8px}
+.cart .grp{display:grid;gap:0;background:var(--card);border-radius:6px;padding:16px 18px}
+.cart .grp h3{margin:0;font-size:1.1rem}
+.cart .grp>p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.cart #cartList{display:grid;gap:14px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.grp h3+.ci,.grp>p+.ci{margin-top:12px}
+.ci:last-child{padding-bottom:0}
+.ci .cover{width:64px;font-size:.3rem}
+.ci b{display:block;overflow-wrap:anywhere}
+.ci small{display:block;color:var(--muted);font-size:.9rem}
+.ci .ci-a{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
+.ci .ci-a button{min-height:40px;padding:0;background:none;border:0;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ci .alert{margin-top:8px}
+.cart .hintbox{display:grid;gap:10px;padding:14px 16px;border-radius:6px;background:var(--card);border:1.5px solid var(--line)}
+.cart .hintbox p{margin:0}
+.cart #cartRest{display:grid;gap:18px}
+.cart #cartRest[hidden]{display:none}
+.cart #cartTop:empty,#cartTop:empty{display:none}
+header .bag{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.95rem}
+header .bag[hidden]{display:none}
+.bag-n:empty{display:none}
+.bag-t{display:none}
+@media(min-width:480px) and (max-width:1079px),(min-width:1440px){header .bag{width:auto;padding:0 14px}header .bag-t{display:inline}}
+@media(min-width:1080px) and (max-width:1439px){header .wrap>.btn.main{display:none}header .bag{margin-left:auto}}
+@media(min-width:1080px) and (max-width:1279px){header nav{font-size:.94rem;gap:0}header nav>.nav-dd>a,header nav>a{padding:8px}}
+@media(max-width:359px){.bagbar svg{display:none}}
+.inbag{margin-top:8px;padding:6px 10px;border-radius:4px;background:var(--ok-bg);color:var(--ok);font-size:.84rem;font-weight:700;line-height:1.35}
+.bagbar{position:fixed;left:50%;bottom:14px;z-index:39;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border:0;border-radius:6px;background:#3B2418;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 28px rgba(46,26,16,.35)}
+.bagbar[hidden],body.lock .bagbar{display:none}
+.bagbar svg{width:24px;height:24px;flex:none}
+.bagbar>span{flex:1;min-width:0}
+.bagbar b,.bagbar small{display:block}
+.bagbar small{opacity:.85;font-size:.86rem}
+.bagbar i{flex:none;font-style:normal;font-weight:700;background:#fff;color:#2E1A10;border-radius:4px;padding:10px 14px}
+body.hasbag footer{padding-bottom:100px}
+body.hasbag:not(.lock) .toast{bottom:92px}
+.cart #cartTop{display:grid;gap:10px}
+body.lock .toast{bottom:92px}
+@media(max-width:399px){.sh-top #shLogo:has(+.bag:not([hidden])) .logo{font-size:0;gap:0}}
+@media(max-width:359px){header .logo{font-size:1.15rem;gap:6px}header .logo svg{width:34px;height:34px}header .wrap{gap:8px}.ci{gap:12px}.ci .ci-a{gap:4px 12px}.ci .ci-a button{font-size:.86rem}}
+.rv-b{display:grid;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -626,6 +697,7 @@ footer .logo{background:#F6EEE3}
     <a class="logo" href="#top" aria-label="RentARead, на початок"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(0.0 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(16.36 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(32.73 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(49.09 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(65.45 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(81.82 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(98.18 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(114.55 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(130.91 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(147.27 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(163.64 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(180.0 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(196.36 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(212.73 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(229.09 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(245.45 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(261.82 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(278.18 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(294.55 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(310.91 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(327.27 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(343.64 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><circle cx="50" cy="50" r="19" fill="#2E1A10"/><circle cx="50" cy="50" r="16" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="13" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="7.5" fill="#F07A1A"/><circle cx="50" cy="50" r="2.2" fill="#FFF3E6"/></svg><b>Rent<span>A</span>Read</b></a>
     <nav aria-label="Розділи"><div class="nav-dd"><a href="#catalog">Каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#lib">Кругла бібліотека</a><a href="#cat-search">Пошук і жанри</a><a href="#grid">Усі книги</a></div></div><div class="nav-dd"><a href="#how">Як це працює <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#how-1">Обираєш книгу й дати</a><a href="#how-2">Натискаєш «Замовити»</a><a href="#how-3">Оплачуєш оренду й заставу</a><a href="#how-4">Читаєш і повертаєш</a></div></div><div class="nav-dd"><a href="#prices">Ціни й умови <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#tiers">Тарифи</a><a href="#rule-deposit">Застава</a><a href="#rule-extend">Продовження</a><a href="#rule-delivery">Передача й доставка</a><a href="#rule-loss">Втрата або псування</a></div></div><div class="nav-dd"><a href="#owners">Здати книгу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#own-how">Як працює гарантія</a><a href="#own-photos">Фото до і після</a><a href="#own-calc">Скільки можна заробити</a><a href="#own-form">Додати книгу</a></div></div><div class="nav-dd"><a href="#eco">Читай свідомо <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#eco">Одна книга, багато читачів</a><a href="#eco-sdg">Цілі сталого розвитку ООН</a><a href="#eco-how">Як ми це робимо</a><a href="#eco-why">Чому це важливо</a></div></div><div class="nav-dd"><a href="#about" lang="en">About us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub" lang="en"><a href="#about">Who we are</a><a href="#about-facts">Key facts</a></div></div><div class="nav-dd"><a href="#faq">Питання <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="nav-sub"><a href="#faq">Часті питання</a><a href="#faq-wear">Знос і псування</a><a href="#faq-extend">Як продовжити оренду</a><a href="#privacy">Конфіденційність</a></div></div></nav>
     <a class="btn main" href="#catalog">Обрати книгу</a>
+    <button class="bag" type="button" data-bag hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg><span class="bag-t">Торбинка</span><span class="bag-n"></span></button>
     <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Меню" hidden>
@@ -669,6 +741,7 @@ footer .logo{background:#F6EEE3}
         <select class="sel" id="city" aria-label="Фільтр за містом"></select>
         <select class="sel" id="sort" aria-label="Сортування">
           <option value="soon">Скоро вільні</option>
+          <option value="best">За рейтингом</option>
           <option value="cheap">Дешевші</option>
           <option value="new">Новинки</option>
         </select>
@@ -862,7 +935,7 @@ footer .logo{background:#F6EEE3}
     <div class="faq">
       <h3 class="eco-h">Оренда</h3>
       <details><summary>Що, якщо книга зайнята на мої дати?</summary><p>У календарі зайняті дні закреслені. Обери найближчу вільну дату або напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>, і ми скажемо, коли книга звільниться.</p></details>
-      <details><summary>Можна взяти кілька книг одразу?</summary><p>Так. Забронюй кожну, ми об’єднаємо їх в одну передачу. Якщо замовляєш поштою, заплатиш за одну посилку замість кількох.</p></details>
+      <details><summary>Можна взяти кілька книг одразу?</summary><p>Так. Обери дати кожної книги й натисни «У торбинку». Книги RentARead на однакові дати підуть одним замовленням і однією посилкою. Якщо дати різні, це будуть окремі замовлення. Книга іншого власника завжди йде окремо, бо її передає він сам.</p></details>
       <details><summary>Де в Ужгороді зустрічаємось?</summary><p>У центрі міста або в іншому зручному для тебе місці. Точне місце й час узгодимо, коли підтвердимо замовлення.</p></details>
       <details id="faq-extend"><summary>Як продовжити оренду?</summary><p>До кінця терміну напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. Кожен додатковий день коштує за ціною продовження твого тарифу (вона вказана в розділі «Ціни й умови»). Якщо на книгу вже є наступна бронь, запропонуємо іншу книгу або домовимось про інший варіант.</p></details>
       <details id="faq-privacy"><summary>Що ви робите з моїми даними?</summary><p>Просимо ім’я та один контакт на твій вибір (Instagram, електронна пошта або телефон), а для доставки ще й оператора (Нова пошта або Укрпошта), телефон отримувача, місто та відділення. Використовуємо їх лише для твого замовлення, не продаємо й не надсилаємо реклами. Дані бачить наша команда, перевізник отримує лише потрібне для посилки, а власник і читач книги отримують контакти одне одного після оплати. Щоб видалити свої дані, напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. <a href="#privacy">Повна політика конфіденційності</a></p></details>
@@ -892,11 +965,11 @@ footer .logo{background:#F6EEE3}
     <div class="faq pol-box"><details id="polBox"><summary>Читати політику</summary>
     <div class="pol-grid">
       <div id="privacy-who"><h3>Хто обробляє дані</h3><p>Володілець персональних даних: проєкт RentARead (Гриценко Д. Д., м. Ужгород). Ми вирішуємо, які дані збирати й навіщо. З усіх питань: <a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a>, <a href="tel:+380979970664">+380 97 997 06 64</a>, Instagram <a href="https://instagram.com/rentaread.ua" target="_blank" rel="noopener">@rentaread.ua</a>.</p></div>
-      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, один контакт на ваш вибір (нікнейм в Instagram, адреса електронної пошти або номер телефону), обрана книга й дати оренди. Для доставки поштою додатково запитуємо номер телефону отримувача, поштового оператора, місто та номер відділення. Від власників, які здають свої книги: ім’я, місто, електронну пошту, телефон або нікнейм в Instagram, дані про книгу та її фото. Під час оренди такої книги зберігаємо фото її стану до передачі й після повернення та зауваження власника. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: текст, ім’я й місто, які ви вкажете. Публікуємо його лише за вашою згодою.</p></div>
+      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, один контакт на ваш вибір (нікнейм в Instagram, адреса електронної пошти або номер телефону), обрана книга й дати оренди. Для доставки поштою додатково запитуємо номер телефону отримувача, поштового оператора, місто та номер відділення. Від власників, які здають свої книги: ім’я, місто, електронну пошту, телефон або нікнейм в Instagram, дані про книгу та її фото. Під час оренди такої книги зберігаємо фото її стану до передачі й після повернення та зауваження власника. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: оцінка, а також текст, ім’я й місто, якщо ви їх вкажете. Публікуємо його лише за вашою згодою.</p></div>
       <div id="privacy-goal"><h3>Мета обробки</h3><p>Дані використовуються виключно для виконання вашого замовлення — підтвердження бронювання, узгодження передачі або відправлення книги, нагадування про терміни повернення та повернення застави. Дані власників потрібні, щоб розмістити книгу в каталозі, організувати передачу й розрахуватися за оренду, а фото стану — щоб вирішити, чи повертається застава повністю. Контакт із запиту на книгу потрібен лише для відповіді на нього.</p><p><b>Підстави:</b> для оренди ми обробляємо дані, щоб укласти й виконати домовленість із вами, а для заявки власника, запиту на книгу й відгуку — за вашою згодою. Без контакту ми не зможемо підтвердити замовлення.</p></div>
       <div id="privacy-store"><h3>Зберігання та доступ</h3><p>Замовлення зберігаються в Google Таблиці, до якої з людей має доступ лише команда проєкту. Сповіщення про нові заявки надходять на робочу пошту. Фото стану книг зберігаються на Google Диску проєкту, їх бачать команда проєкту, власник і читач цієї книги за особистим посиланням. Дані й фото завершених замовлень і запити на книги зберігаються в архіві протягом 12 місяців, після чого видаляються. На сайті видно ім’я власника, місто, опис і фото книги з заявки, контакти власника не публікуються.</p></div>
       <div id="privacy-third"><h3>Кому передаються дані</h3><p>Ми не продаємо персональні дані й не використовуємо їх для рекламних розсилок. Їх отримують лише ті, без кого сервіс не працює:</p><ul><li><b>Google</b> надає інфраструктуру й обробляє дані за нашим дорученням: Таблиці (замовлення, заявки, запити, відгуки), Диск (фото книг), Apps Script (приймає дані з форм сайту) і Gmail (листи).</li><li><b>GitHub (GitHub Pages)</b> розміщує сайт і, як будь-який хостинг, бачить IP-адресу та технічні дані браузера. Дані з форм туди не потрапляють.</li><li><b>Нова пошта або Укрпошта</b> отримує ім’я, телефон і відділення, якщо ви обрали доставку.</li><li><b>Власник і читач книги</b> отримують ім’я й контакт одне одного після оплати, щоб домовитися про зустріч.</li></ul><p>Сервери Google і GitHub можуть бути за межами України, зокрема в США та країнах ЄС. Якщо ви пишете нам в Instagram, повідомлення обробляє також Meta за своїми правилами.</p></div>
-      <div id="privacy-cookie"><h3>Файли cookie та сторонні сервіси</h3><p id="gaText">Сайт не використовує рекламу, аналітику чи cookie для відстеження користувачів. Для роботи сайту використовуються Google Fonts (шрифти, Google бачить IP-адресу) та Google Apps Script (завантаження каталогу й прийом замовлень).</p></div>
+      <div id="privacy-cookie"><h3>Файли cookie та сторонні сервіси</h3><p id="gaText">Сайт не використовує рекламу, аналітику чи cookie для відстеження користувачів. Для роботи сайту використовуються Google Fonts (шрифти, Google бачить IP-адресу) та Google Apps Script (завантаження каталогу й прийом замовлень).</p><p>Список книг у торбинці зберігається лише у вашому браузері й зникає після замовлення.</p></div>
       <div id="privacy-rights"><h3>Ваші права</h3><p>Ви можете дізнатися, які ваші дані ми маємо, звідки вони й кому передані, виправити їх, вимагати видалення, заперечити проти обробки або відкликати згоду. Напишіть нам на <a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a> або в Direct, відповімо не пізніше ніж за 30 днів. Якщо вважаєте, що ваші права порушено, можна звернутися до Уповноваженого Верховної Ради України з прав людини або до суду.</p></div>
     </div></details></div>
   </div>
@@ -913,7 +986,7 @@ footer .logo{background:#F6EEE3}
 <!-- ===== Шторка бронювання ===== -->
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
-  <div class="sh-top"><button class="back" id="closeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>До каталогу</button><span id="shLogo"></span><span></span></div>
+  <div class="sh-top"><button class="back" id="closeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>До каталогу</button><span id="shLogo"></span><button class="bag" type="button" data-bag hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg><span class="bag-n"></span></button></div>
   <div class="sh-body">
     <div class="info" id="bkInfo"></div>
     <div id="bkFlow">
@@ -938,8 +1011,8 @@ footer .logo{background:#F6EEE3}
         <div class="legend"><span><i style="background:var(--tang)"></i>твої дати</span><span><s style="color:#B8A894;margin-right:6px">12</s>зайнято</span><span id="lgToday"><b style="color:var(--tang);text-decoration:underline;text-underline-offset:4px;margin-right:6px">12</b>сьогодні</span><span id="lgShort" hidden><span style="color:#B7A48D;margin-right:6px">12</span>вільно менше 3 днів, почати не можна</span></div>
         <div id="pickMsg"></div>
       </div>
-      <div class="block">
-        <h4>3. Як отримати книгу</h4>
+      <div class="block" id="flowForm">
+        <h4 id="flowH">3. Як отримати книгу</h4>
         <div class="meet" id="meetOnly" hidden></div>
         <div class="radio" id="dlRadio">
           <label><input type="radio" name="dl" id="dlMeet" value="meet" checked><span><b>Зустріч в Ужгороді</b><small>0 грн</small></span></label>
@@ -952,12 +1025,13 @@ footer .logo{background:#F6EEE3}
           <div class="field wide" id="fNpPhone" hidden><label for="npPhone">Телефон отримувача (потрібен пошті для посилки)</label><input id="npPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"><div class="msg">Вкажи номер у форматі 0XX XXX XX XX або +380 XX XXX XX XX</div></div>
         </div>
       </div>
-      <div class="block">
+      <div class="block" id="sumBlock">
         <h4>Підсумок</h4>
         <div class="sum" id="sum"></div>
       </div>
       <p class="send-note">Ми зв’яжемося з тобою <span id="ctWhere">в Instagram</span> протягом дня, щоб підтвердити дати. Оплата після підтвердження. Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
-      <div class="send">
+      <div class="send" id="sendBar">
+        <button class="btn ghost" id="bagBtn" type="button" hidden>У торбинку</button>
         <button class="btn main" id="sendBtn" type="button">Замовити</button>
       </div>
     </div>
@@ -973,11 +1047,29 @@ footer .logo{background:#F6EEE3}
     </div>
   </div>
 </div>
+<!-- ===== Торбинка: кілька книг за раз ===== -->
+<div class="sheet" id="cart" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cartH">
+  <div class="sh-top"><button class="back" id="cartClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Назад</button><span id="cartLogo"></span><span></span></div>
+  <div class="st-body cart">
+    <h2 id="cartH">Торбинка</h2>
+    <p class="lead" id="cartLead"></p>
+    <div id="cartTop" role="status"></div>
+    <div id="cartList"></div>
+    <div id="cartRest">
+      <div id="cartForm"></div>
+      <div class="block"><h4>Підсумок</h4><div class="sum" id="cartSum"></div></div>
+      <p class="send-note">Ми зв’яжемося з тобою протягом дня, щоб підтвердити дати. Оплата після підтвердження. Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
+      <div class="send"><button class="btn main" id="cartSend" type="button">Замовити</button></div>
+    </div>
+    <button class="btn main" id="cartMore" type="button" hidden>До каталогу</button>
+  </div>
+</div>
 <!-- ===== Фото стану книги: сюди ведуть особисті посилання з листів ===== -->
 <div class="sheet" id="stan" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="stH">
   <div class="sh-top"><button class="back" id="stClose" type="button">На сайт</button><span id="stLogo"></span><span></span></div>
   <div class="st-body" id="stBody"></div>
 </div>
+<button class="bagbar" id="bagBar" type="button" data-cart hidden></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1139,6 +1231,25 @@ function put(sel, html) {
   if (shown.get(sel) === html) return;
   shown.set(sel, html); const t = document.createElement('template'); t.innerHTML = html; syncNodes($(sel), t.content);
 }
+let reviews = [], ratings = {}; // відгуки й оцінки з аркуша «Відгуки»
+const STAR = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
+const starRow = n => n ? `<div class="st-out" role="img" aria-label="Оцінка ${n} з 5">${[1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 24 24"${i <= n ? ' class="on"' : ''}><path d="${STAR}"/></svg>`).join('')}</div>` : '';
+/* ---------- рейтинг книг: оцінки людей, які цю книгу орендували ---------- */
+const markWord = n => n % 10 === 1 && n % 100 !== 11 ? 'оцінка' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'оцінки' : 'оцінок';
+const ratingOf = b => { const r = ratings[groupOf(b)], n = r ? Number(r.n) : 0, sum = r ? Number(r.sum) : 0; return n > 0 && sum >= n && sum <= n * 5 ? { n, avg: sum / n } : null; };
+// для сортування: одна п’ятірка не обганяє десять оцінок по 4,9; книги без оцінок ідуть останніми
+function avgAll() { let s = 0, n = 0; Object.values(ratings).forEach(r => { s += Number(r.sum) || 0; n += Number(r.n) || 0; }); return n ? s / n : 0; }
+const score = (b, mean) => { const r = ratingOf(b); return r ? (r.avg * r.n + mean * 2) / (r.n + 2) : 0; };
+function ratingLine(b, words) {
+  const r = ratingOf(b); if (!r) return ''; const a = r.avg.toFixed(1).replace('.', ',').replace(',0', '');
+  return `<div class="rt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg><span class="sr">Рейтинг </span><b>${a}</b><span class="sr"> з 5,</span> <span>${words ? `${r.n} ${markWord(r.n)}` : `<span aria-hidden="true">(${r.n})</span><span class="sr">${r.n} ${markWord(r.n)}</span>`}</span></div>`;
+}
+const reviewCard = (x, title) => `<figure><div>${starRow(Math.min(5, Math.max(0, Math.round(Number(x.stars)) || 0)))}${x.text ? `<blockquote>${esc(x.text)}</blockquote>` : ''}</div><figcaption>${esc([x.name, x.city, title && x.book && '«' + String(x.book).replace(/[«»]/g, '') + '»'].filter(Boolean).join(' · '))}</figcaption></figure>`;
+function bookReviews(b) {
+  const list = reviews.filter(x => x.group && x.group === groupOf(b)); if (!list.length) return '';
+  const rest = list.slice(3);
+  return `<h4>Відгуки читачів</h4><div class="rd-list">${list.slice(0, 3).map(x => reviewCard(x)).join('')}</div>${rest.length ? `<details class="more"><summary>Ще ${rest.length}</summary><div class="rd-list">${rest.map(x => reviewCard(x)).join('')}</div></details>` : ''}`;
+}
 let fStatus = 'all', fGenre = 'all', fCity = '', fSrc = '';
 const fromSrc = (b, src) => !src || (src === 'p2p') === !!b.owner;
 // місто книги; книги RentARead живуть в Ужгороді
@@ -1219,14 +1330,14 @@ function drawGrid() {
   });
   const langs = here => [...new Set(here.map(b => String(b.lang || '').trim()).filter(Boolean))];
   const cond = here => [...new Set(here.map(b => String(b.cond || '').trim()).filter(Boolean))];
-  const key = { soon: x => x.s.d ? daysUntil(x.s.d) : 999, cheap: x => Math.min(...x.here.filter(hasPrice).map(b => rentOf(b, 14))), new: x => -Math.max(...x.all.map(b => Number(b.year) || 0)) };
+  const mean = avgAll(), key = { best: x => -score(x.main, mean), soon: x => x.s.d ? daysUntil(x.s.d) : 999, cheap: x => Math.min(...x.here.filter(hasPrice).map(b => rentOf(b, 14))), new: x => -Math.max(...x.all.map(b => Number(b.year) || 0)) };
   list.sort((a, c) => (key[sort](a) - key[sort](c)) || 0);
-  const items = list.length ? list.map(({ b, s, all, here, face, main }) => { const ok = hasPrice(b); return `<article class="book">
+  const items = list.length ? list.map(({ b, s, all, here, face, main }) => { const ok = hasPrice(b), inBag = all.map(cartItem).find(Boolean); return `<article class="book">
       <button class="cv" type="button" data-open="${b.id}" aria-label="${ok ? 'Забронювати' : 'Про книгу'} «${esc(main.title)}»"><span class="pill${s.wait ? ' wait' : s.free ? '' : ' busy'}">${esc(s.pill)}</span>${cover(face)}</button>
-      <div><h3>${esc(main.title)}</h3><div class="au">${esc(main.author)}</div><div class="ge">${esc(main.genre)}${langs(here).length ? ` · Мова: ${esc(langs(here).join(' / ').toLowerCase())}` : ''}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div><div class="place">${whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all)}</div></div>
+      <div><h3>${esc(main.title)}</h3><div class="au">${esc(main.author)}</div>${ratingLine(main)}<div class="ge">${esc(main.genre)}${langs(here).length ? ` · Мова: ${esc(langs(here).join(' / ').toLowerCase())}` : ''}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div><div class="place">${whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all)}</div>${inBag ? `<div class="inbag">✓ У торбинці: ${spanText(dayOf(inBag.from), inBag.days)}</div>` : ''}</div>
       <div class="pr">${ok ? priceLines(here) : '<span class="dep">Ціну уточнюємо</span>'}</div>
       ${s.free ? '' : `<div class="when">${s.d ? 'Доступна з ' + s.d.getDate() + ' ' + MSH[s.d.getMonth()] : 'Дати уточнюй у нас'}</div>`}
-      <button class="btn ${ok && s.free && !s.soon ? 'main' : 'ghost'}" type="button" data-open="${b.id}">${!ok ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>
+      ${inBag ? '<button class="btn ghost" type="button" data-cart>До торбинки</button>' : `<button class="btn ${ok && s.free && !s.soon ? 'main' : 'ghost'}" type="button" data-open="${b.id}">${!ok ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>`}
     </article>`; })
     : [`<div class="empty"><b>${!books.length ? 'Зараз у каталозі немає книг' : `Нічого не знайшли${fCity ? `, місто ${esc(fCity)}` : ''}`}</b>${fSrc === 'p2p' && !books.some(b => b.owner) ? 'Книг від власників ще немає. <a href="#owners">Здай свою першою</a>. ' : fCity ? 'Спробуй «Усі міста». ' : ''}<button class="btn main" type="button" data-wish>Залишити запит на книгу</button></div>`];
   const ready = new Map(), nodes = items.map(h => { let n = cardNodes.get(h); if (!n) { const t = document.createElement('template'); t.innerHTML = h; n = t.content.firstElementChild; } ready.set(h, n); return n; });
@@ -1346,7 +1457,11 @@ const HINTS = {
 function openSheet(id) {
   cur = books.find(b => b.id === id); if (!cur) return;
   lastFocus = document.activeElement; pickEnd = false; hintKey = 'start';
-  let f = firstFree(cur, period);
+  hideCart(); homeForm();
+  // книга вже в торбинці: відкриваємо з її датами
+  const mine = cartItem(cur), day = mine && dayOf(mine.from), kept = mine && fits(cur, day, mine.days);
+  if (kept) period = mine.days;
+  let f = kept ? day : firstFree(cur, period);
   if (!f) { f = firstFree(cur, MIN_DAYS); if (f) period = Math.min(period, freeRun(cur, f)); }
   start = f; view = new Date((f || TODAY).getFullYear(), (f || TODAY).getMonth(), 1);
   drawBook();
@@ -1407,6 +1522,165 @@ function syncSheet() {
   if (priced) notes.push(`${which}: ціна оновилася. Тепер оренда ${rentOf(cur, period)} грн за ${period} ${dayWord(period)}, застава ${depositOf(cur)} грн.`);
   $('#pickMsg').innerHTML = notes.map(n => n === null ? noDates() : `<div class="alert" role="alert">${n}</div>`).join(''); drawCopies(); drawSeg(); drawCal(); drawSum();
 }
+/* ---------- торбинка: кілька книг за раз ----------
+   Книги RentARead на однакові дати йдуть одним замовленням, різні дати дають різні замовлення.
+   Книга іншого власника завжди окремо: її передає він сам. Показуємо, лише якщо скрипт це вміє (basketOn). */
+const CART_HASH = '#torbynka', CART_MAX = 8, cartBox = $('#cart');
+let basketOn = false, cart = [], cartKeys = {}, cartBack = null;
+try { const v = JSON.parse(localStorage.getItem('rr_cart')); if (Array.isArray(v)) cart = v.filter(x => x && x.key && /^\d{4}-\d\d-\d\d$/.test(x.from) && x.days >= MIN_DAYS && x.days <= MAX_DAYS).slice(0, CART_MAX); } catch (e) {}
+const cartOn = () => cartBox.classList.contains('on');
+const dayOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const cartItem = b => basketOn && b.key ? cart.find(x => x.key === b.key) : null;
+const ordersWord = n => n % 10 >= 1 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'замовлення' : 'замовлень';
+const spanText = (from, days) => `${nice(from)} – ${nice(add(from, days - 1))}`;
+function saveCart() { try { cart.length ? localStorage.setItem('rr_cart', JSON.stringify(cart)) : localStorage.removeItem('rr_cart'); } catch (e) {} drawBag(); drawGrid(); }
+function cartDrop(list) { const n = cart.length; cart = cart.filter(x => !list.some(b => b.key === x.key)); if (cart.length !== n) saveCart(); }
+function drawBag() {
+  document.querySelectorAll('[data-bag]').forEach(b => {
+    b.hidden = !basketOn || (!cart.length && !b.closest('header')); b.querySelector('.bag-n').textContent = cart.length || '';
+    b.setAttribute('aria-label', cart.length ? `Торбинка, ${cart.length} ${booksWord(cart.length)}` : 'Торбинка порожня');
+  });
+  // смужка внизу сайту: що зараз у торбинці й скільки це коштує
+  const on = basketOn && cart.length > 0, bar = $('#bagBar'); bar.hidden = !on; document.body.classList.toggle('hasbag', on);
+  if (on) {
+    const gs = cartGroups(), total = gs.flatMap(g => g.items).filter(x => !x.bad).reduce((t, x) => t + rentOf(x.b, x.it.days) + depositOf(x.b), 0);
+    put('#bagBar', `${$('header .bag svg').outerHTML}<span><b>У торбинці ${cart.length} ${booksWord(cart.length)}</b><small>${gs.length} ${ordersWord(gs.length)} · ${total} грн</small></span><i>Оформити</i>`);
+  }
+  if (cur && sheet.classList.contains('on')) drawBagBtn();
+}
+function drawBagBtn() {
+  const btn = $('#bagBtn'), it = cartItem(cur), same = it && start && it.from === ds(start) && it.days === period;
+  btn.hidden = !basketOn || !cur.key || !start; $('#sendBar').classList.toggle('two', !btn.hidden);
+  btn.textContent = !it ? 'У торбинку' : same ? 'До торбинки' : 'Оновити дати';
+}
+$('#bagBtn').addEventListener('click', () => {
+  if (sending || !start) return;
+  const it = cartItem(cur);
+  if (it) { it.from = ds(start); it.days = period; saveCart(); openCart(); return; }
+  if (cart.length >= CART_MAX) { toast(`У торбинці вже ${CART_MAX} книг, це найбільше за раз`); return; }
+  cart.push({ key: cur.key, title: cur.title, from: ds(start), days: period }); saveCart();
+  toast(cart.length > 1 ? 'Книга в торбинці. Тепер можна оформити все разом' : 'Книга в торбинці. Обери ще одну або оформи замовлення');
+});
+// замовлення, на які поділиться торбинка
+function cartGroups() {
+  const map = new Map();
+  cart.forEach(it => {
+    const b = books.find(x => x.key === it.key), from = dayOf(it.from);
+    const bad = !b ? 'gone' : !hasPrice(b) ? 'price' : !fits(b, from, it.days) ? 'busy' : '';
+    const id = b && b.owner ? 'o|' + it.key : it.from + '|' + it.days;
+    if (!map.has(id)) map.set(id, { from, days: it.days, owner: b ? b.owner : '', city: b ? cityOf(b) : '', items: [] });
+    map.get(id).items.push({ it, b, bad });
+  });
+  return [...map.values()].sort((a, b) => a.from - b.from || !!a.owner - !!b.owner);
+}
+// дати, на які вільні всі книги RentARead: спершу ті, що вже обрано, інакше найближчі спільні
+function sharedDates(own) {
+  const all = own.flatMap(g => g.items).filter(x => x.b), ok = (d, n) => all.every(x => fits(x.b, d, n));
+  const list = own.filter(g => ok(g.from, g.days)).map(g => [g.from, g.days]); if (list.length) return list.slice(0, 2);
+  const n = Math.min(...own.map(g => g.days));
+  for (let i = 0; i < 120; i++) if (ok(add(TODAY, i), n)) return [[add(TODAY, i), n]];
+  return [];
+}
+const BAD = { gone: 'Цієї книги вже немає в каталозі. Прибери її, щоб замовити решту.', price: 'Ціну цієї книги ще уточнюємо. Прибери її, щоб замовити решту.', busy: 'Ці дати вже недоступні. Обери інші або прибери книгу.' };
+function drawCart() {
+  const gs = cartGroups(), own = gs.filter(g => !g.owner), n = cart.length, k = gs.length;
+  $('#cartRest').hidden = !n; $('#cartMore').hidden = !!n;
+  if (!n) { $('#cartH').textContent = 'Торбинка порожня'; $('#cartLead').textContent = 'Обери книгу й дати та натисни «У торбинку».'; put('#cartList', ''); return; }
+  $('#cartH').textContent = 'Торбинка';
+  $('#cartLead').textContent = `${n} ${booksWord(n)}, ${k} ${ordersWord(k)}.` + (n > 1 && k === 1 ? ' Дати однакові, тому все піде разом.' : '');
+  const sum = g => g.items.filter(x => !x.bad).reduce((t, x) => { t.rent += rentOf(x.b, g.days); t.dep += depositOf(x.b); return t; }, { rent: 0, dep: 0 });
+  const sync = own.length > 1 ? sharedDates(own) : [];
+  put('#cartList', gs.map((g, i) => `<section class="grp"><h3>${k > 1 ? `Замовлення ${i + 1}: ` : ''}${spanText(g.from, g.days)}, ${g.days}&nbsp;${dayWord(g.days)}</h3>${g.owner ? `<p>З рук у руки, місто ${esc(g.city)}. Книгу передає власник, ${esc(g.owner)}, тому це окреме замовлення.</p>` : ''}`
+    + g.items.map(({ it, b, bad }) => `<div class="ci">${b ? cover(b) : '<div></div>'}<div><b>${esc(b ? b.title : it.title)}</b>${b ? `<small>${esc(b.author)}</small>` : ''}${bad ? `<div class="alert">${BAD[bad]}</div>` : `<small>Оренда ${rentOf(b, it.days)} грн, застава ${depositOf(b)} грн</small>`}
+      <div class="ci-a">${b && bad !== 'price' ? `<button type="button" data-cdate="${b.id}" aria-label="Змінити дати: ${esc(b.title)}">Змінити дати</button>` : ''}<button type="button" data-cdel="${esc(it.key)}" aria-label="Прибрати: ${esc(b ? b.title : it.title)}">Прибрати</button></div></div></div>`).join('') + '</section>').join('')
+    + (own.length > 1 ? `<div class="hintbox"><p><b>${own.length < k ? 'У книг RentARead дати різні' : 'Дати різні'}, тому це ${own.length} ${ordersWord(own.length)} і ${own.length} ${own.length > 4 ? 'передач' : 'передачі'}.</b> ${sync.length ? 'Зроби дати однаковими, і все піде одним замовленням:' : 'Спільних вільних дат для цих книг поки немає.'}</p>${sync.map(([d, len]) => `<button class="btn ghost" type="button" data-csync="${ds(d)}|${len}">Усі книги на ${spanText(d, len)}</button>`).join('')}</div>` : ''));
+  $('#dlRadio').hidden = !own.length; $('#fPost').hidden = !post();
+  const ps = gs.filter(g => g.owner);
+  $('#meetOnly').hidden = !ps.length;
+  if (ps.length) $('#meetOnly').innerHTML = `<b>${own.length ? 'Книги інших власників: лише з рук у руки' : 'З рук у руки'}</b><p>${ps.map(g => `«${esc(g.items[0].b.title)}», місто ${esc(g.city)}`).join('; ')}. Контакт власника надішлемо, щойно отримаємо оплату.</p>`;
+  drawContact();
+  const t = gs.map(sum).reduce((a, x) => ({ rent: a.rent + x.rent, dep: a.dep + x.dep }), { rent: 0, dep: 0 });
+  $('#cartSum').innerHTML = (k > 1 ? gs.map((g, i) => { const x = sum(g); return `<div><span>Замовлення ${i + 1}, ${spanText(g.from, g.days)}</span><b>${x.rent + x.dep} грн</b></div>`; }).join('') : '')
+    + `<div><span>Оренда</span><b>${t.rent} грн</b></div><div><span>Застава (повертається)</span><b>${t.dep} грн</b></div>
+    ${own.length ? `<div><span>${post() ? 'Доставка' : 'Передача в Ужгороді'}</span><b>${post() ? (own.length > 1 ? `${own.length} ${own.length > 4 ? 'посилок' : 'посилки'} за тарифом пошти` : 'за тарифом пошти') : '0 грн'}</b></div>` : ''}
+    <div class="tot"><span>До оплати</span><span>${t.rent + t.dep} грн</span></div>
+    <p class="loss">Якщо книгу втрачено, компенсація дорівнює її ціні. <a href="#faq-loss">Правила</a></p>`;
+  if (!sending) $('#cartSend').textContent = k > 1 ? `Оформити ${k} ${ordersWord(k)}` : 'Замовити';
+}
+// форма контакту одна: вона переходить зі сторінки книги в торбинку й назад, тож двічі заповнювати не треба
+function homeForm() { if (!$('#bkFlow').contains($('#flowForm'))) { $('#sumBlock').before($('#flowForm')); $('#flowH').textContent = '3. Як отримати книгу'; } }
+function openCart(push = true) {
+  if (!basketOn) return;
+  if (!cartOn()) cartBack = document.activeElement;
+  const fromBook = sheet.classList.contains('on');
+  $('#cartForm').append($('#flowForm')); $('#flowH').textContent = 'Як отримати';
+  $('#cartTop').innerHTML = ''; $('#toast').classList.remove('show');
+  if (fromBook) hideSheet();
+  cartBox.classList.add('on'); document.body.classList.add('lock'); setInert(); drawCart();
+  cartBox.scrollTop = 0; setTimeout(() => { if (cartOn()) cartBox.focus({ preventScroll:true }); }, 50);
+  if (push && location.hash !== CART_HASH) hist('pushState', { cart: 1 }, '', CART_HASH);
+}
+function hideCart() {
+  if (!cartOn()) return;
+  cartBox.classList.remove('on'); document.body.classList.remove('lock'); setInert(); homeForm();
+  if (cartBack && cartBack.isConnected && !cartBack.closest('[inert]')) cartBack.focus({ preventScroll:true });
+}
+function closeCart() {
+  if (!cartOn()) return;
+  let st = null; try { st = history.state; } catch (e) {}
+  if (st && st.cart) history.back(); else { hideCart(); hist('replaceState', null, '', location.pathname + location.search); }
+}
+$('#cartClose').addEventListener('click', closeCart);
+$('#cartLogo').append($('header .logo').cloneNode(true));
+const cartHome = e => { e.preventDefault(); hideCart(); hist('replaceState', null, '', location.pathname + location.search); $('#catalog').scrollIntoView({ behavior:'smooth' }); };
+$('#cartLogo .logo').addEventListener('click', cartHome);
+$('#cartMore').addEventListener('click', cartHome);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cartOn()) closeCart(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-bag],[data-cart]') && !sending) openCart(); });
+$('#cartList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || sending) return;
+  if (b.dataset.cdate) { openSheet(+b.dataset.cdate); $('#cal').scrollIntoView({ block:'center' }); return; }
+  if (b.dataset.cdel) cart = cart.filter(x => x.key !== b.dataset.cdel);
+  if (b.dataset.csync) { const [d, n] = b.dataset.csync.split('|'); cart.forEach(x => { const k = books.find(y => y.key === x.key); if (k && !k.owner) { x.from = d; x.days = +n; } }); toast('Дати однакові: тепер це одне замовлення'); }
+  saveCart(); $('#cartTop').innerHTML = ''; drawCart(); cartBox.focus({ preventScroll:true });
+});
+$('#cartSend').addEventListener('click', async () => {
+  if (sending) return;
+  const gs = cartGroups(), btn = $('#cartSend');
+  if (gs.some(g => g.items.some(x => x.bad))) { toast('Спершу зміни дати або прибери позначену книгу'); cartBox.querySelector('.ci .alert')?.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+  if (!check()) { const bad = cartBox.querySelector('.field.err input:not([type=radio]):not([hidden])'); bad.focus({ preventScroll:true }); bad.scrollIntoView({ block:'center' }); toast('Заповни позначені поля'); return; }
+  const who = reader(), delivery = post() ? postText() : 'Зустріч в Ужгороді', done = [];
+  sending = true; btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Надсилаємо…'; $('#cartTop').innerHTML = '';
+  let fail = '';
+  for (const g of gs) {
+    const items = g.items.map(({ b }) => ({ book: `«${b.title}», ${b.author}`, bookId: b.id, bookKey: b.key, owner: b.owner || '', city: cityOf(b), rent: rentOf(b, g.days), deposit: depositOf(b) }));
+    const order = { from: ds(g.from), to: ds(add(g.from, g.days - 1)), days: g.days, dates: spanText(g.from, g.days), delivery: g.owner ? 'Зустріч, місто: ' + g.city : delivery, name: who.name, instagram: who.contact, phone: who.phone,
+      ...(items.length > 1 ? { items, book: items.map(x => x.book).join('; '), rent: items.reduce((t, x) => t + x.rent, 0), deposit: items.reduce((t, x) => t + x.deposit, 0) } : items[0]) };
+    // той самий вміст, той самий ключ: повтор після збою не створить дубль
+    const sig = items.map(x => x.bookKey).sort().join(',') + '|' + order.from + '|' + order.to;
+    order.key = cartKeys[sig] = cartKeys[sig] || Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    if (gs.length > 1) btn.textContent = `Надсилаємо ${done.length + 1} з ${gs.length}…`;
+    const j = await send(order);
+    if (j && j.ok) { done.push({ code: j.id, g }); delete cartKeys[sig]; cartDrop(g.items.map(x => x.b)); continue; }
+    const err = j && j.error, bad = g.items.find(x => x.b.key === (j && j.bookKey)) || g.items[0], t = `«${esc(bad.b.title)}»`;
+    if (err === 'busy') { const nb = books.find(x => x.key === bad.b.key); if (nb) { nb.bookings = (Array.isArray(j.bookings) ? j.bookings : []).filter(x => Array.isArray(x) && x[0] && x[1]); busyCache.delete(nb); drawGrid(); } }
+    if (err === 'price' || err === 'gone' || err === 'no_price') await loadCatalog();
+    fail = err === 'busy' ? `Дати для ${t} щойно зайняли. Обери інші або прибери книгу.` : err === 'price' ? 'Ціна оновилася. Перевір підсумок і надішли ще раз.' : err === 'gone' || err === 'no_price' ? `${t} зараз не можна замовити. Прибери її та надішли решту.`
+      : err === 'too_many' ? 'Забагато замовлень поспіль. Спробуй за 10 хвилин.' : `Не вдалося надіслати. Спробуй ще раз, дубля не буде. Якщо знову не вийде, напиши нам у ${WRITE}.`;
+    break;
+  }
+  sending = false; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy'); drawGrid();
+  const got = done.map(x => `<p><b>${x.code ? 'Код ' + esc(x.code) + ': ' : ''}${spanText(x.g.from, x.g.days)}</b><br>${x.g.items.map(y => `«${esc(y.b.title)}»`).join(', ')}</p>`).join('');
+  if (!cartOn()) { toast(fail ? (done.length ? 'Прийнято не все замовлення, перевір торбинку' : 'Замовлення не надіслано, перевір торбинку') : 'Замовлення прийнято'); return; }
+  drawCart();
+  if (fail) $('#cartTop').innerHTML = `${done.length ? `<div class="alert okk">Уже прийнято:${got}</div>` : ''}<div class="alert" role="alert">${done.length ? 'Решту не надіслано. ' : ''}${fail}</div>`;
+  else {
+    $('#cartH').textContent = done.length > 1 ? `Прийнято ${done.length} ${ordersWord(done.length)}` : 'Замовлення прийнято';
+    $('#cartLead').textContent = `Ми зв’яжемося з тобою ${CT[ctKind()].where} (${who.contact || who.phone}) протягом дня, щоб підтвердити дати й передачу.` + (ctKind() === 'mail' ? ' Якщо не бачиш наших листів, перевір «Спам».' : '');
+    $('#cartTop').innerHTML = `<div class="grp">${got}</div>`;
+  }
+  cartBox.scrollTop = 0; cartBox.focus({ preventScroll:true });
+});
 /* Кілька примірників тієї самої книги: читач обирає місто й примірник, а фото, дати й ціна стають його */
 function drawCopies() {
   const first = c => sameCity(c, fCity) ? 0 : sameCity(c, HOME) ? 1 : 2;
@@ -1438,9 +1712,9 @@ function drawBook() {
       <span class="gal-cnt" id="galCnt">${cntText(cur, 0)}</span></div>
     <div class="thumbs">${pics.map((u, k) => `<button type="button" data-t="${k}" class="${k ? '' : 'on'}" aria-label="Фото ${k + 1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
   $('#bkText').innerHTML = `<span class="pill${s.wait ? ' wait' : s.free ? '' : ' busy'}">${esc(s.pill)}</span>
-    <h3 id="bkTitle">${esc(cur.title)}</h3><div class="au">${esc(cur.author)}</div>
+    <h3 id="bkTitle">${esc(cur.title)}</h3><div class="au">${esc(cur.author)}</div>${ratingLine(cur, true)}
     <div class="facts">${[placeOf(cur), cur.genre, cur.lang && 'Мова: ' + String(cur.lang).toLowerCase(), cur.cond && 'Стан: ' + String(cur.cond).toLowerCase(), cur.pages && cur.pages + ' с.', cur.year, cur.bookPrice && 'У магазині ≈ ' + cur.bookPrice + ' грн'].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>
-    ${cur.about ? `<h4>${cur.owner ? 'Про книгу та її стан' : 'Про книгу'}</h4><div class="about">${paras(cur.about)}</div>` : ''}
+    ${cur.about ? `<h4>${cur.owner ? 'Про книгу та її стан' : 'Про книгу'}</h4><div class="about">${paras(cur.about)}</div>` : ''}${bookReviews(cur)}
     <h2 class="bk-book">Забронювати</h2>`;
   const ok = hasPrice(cur); $('#bkFlow').classList.toggle('noprice', !ok); $('#noPrice').hidden = ok;
   $('#noPrice').innerHTML = ok ? '' : `Ціну й заставу для цього примірника ще уточнюємо, тому замовити його поки не можна. Напиши нам у ${WRITE}, і ми підкажемо, коли він буде доступний.`;
@@ -1494,9 +1768,9 @@ let li = 0;
 function lbxShow() { const p = photosOf(cur); li = (li + p.length) % p.length; lbx.querySelector('img').src = p[li]; lbx.querySelectorAll('.gal-nav').forEach(b => b.style.display = p.length > 1 ? '' : 'none'); }
 // усе, що під відкритим вікном, недоступне для клавіатури й програм читання з екрана. Викликати до переведення фокуса
 function setInert() {
-  const on = q => $(q).classList.contains('on'), l = on('#lbx'), page = l || on('#sheet') || on('#stan');
+  const on = q => $(q).classList.contains('on'), l = on('#lbx'), page = l || on('#sheet') || on('#stan') || on('#cart');
   document.querySelectorAll('body > header, body > main, body > footer').forEach(e => { e.inert = page; });
-  $('#sheet').inert = l || on('#stan'); $('#stan').inert = l;
+  $('#sheet').inert = l || on('#stan'); $('#stan').inert = l; $('#cart').inert = l || on('#stan') || on('#sheet');
 }
 let lbxBack = null; // мініатюра, з якої відкрили фото стану
 function lbxOpen(k) { li = k; lbxShow(); lbx.classList.add('on'); setInert(); lbx.querySelector('.x').focus(); }
@@ -1512,7 +1786,7 @@ function hist(m, ...a) { try { history[m](...a); return true; } catch (e) { retu
 // Tab не виходить за межі відкритої сторінки книги чи фото
 document.addEventListener('keydown', e => {
   if (e.key !== 'Tab') return;
-  const box = lbx.classList.contains('on') ? lbx : $('#stan').classList.contains('on') ? $('#stan') : sheet.classList.contains('on') ? sheet : null; if (!box) return;
+  const box = lbx.classList.contains('on') ? lbx : $('#stan').classList.contains('on') ? $('#stan') : sheet.classList.contains('on') ? sheet : cartOn() ? cartBox : null; if (!box) return;
   const f = [...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')]
     .filter(el => el.offsetParent !== null && !el.closest('[hidden]'));
   if (!f.length) return;
@@ -1534,7 +1808,9 @@ function closeSheet() {
 addEventListener('popstate', () => {
   if (openStan()) return;
   const m = location.hash.match(/^#book-(\d+)$/);
-  if (m) openSheet(+m[1]); else if (sheet.classList.contains('on')) hideSheet();
+  if (m) { openSheet(+m[1]); return; }
+  if (sheet.classList.contains('on')) hideSheet();
+  if (location.hash === CART_HASH && basketOn) openCart(false); else hideCart();
 });
 $('#shLogo').append($('header .logo').cloneNode(true));
 $('#shLogo .logo').addEventListener('click', e => { e.preventDefault(); closeSheet(); });
@@ -1620,8 +1896,9 @@ $('#quick').addEventListener('click', e => {
 });
 
 // книга іншого власника передається лише з рук у руки, пошта тільки для книг RentARead
-const post = () => !(cur && cur.owner) && $('#dlPost').checked;
+const post = () => (cartOn() ? cartGroups().some(g => !g.owner) : !(cur && cur.owner)) && $('#dlPost').checked;
 function drawSum() {
+  drawBagBtn();
   const r = rentOf(cur, period), dep = depositOf(cur);
   $('#fPost').hidden = !post();
   $('#dlRadio').hidden = !!cur.owner; $('#meetOnly').hidden = !cur.owner;
@@ -1637,7 +1914,7 @@ function drawSum() {
     ${cur.bookPrice > r ? `<div><span>Економія проти купівлі</span><b style="color:var(--ok)">${cur.bookPrice - r} грн</b></div>` : '<p class="loss">Оренда на такий термін коштує не менше, ніж нова книга.</p>'}`
     : `<div class="alert">Обери дату початку в календарі</div>`;
 }
-document.querySelectorAll('[name=dl]').forEach(r => r.addEventListener('change', drawSum));
+document.querySelectorAll('[name=dl]').forEach(r => r.addEventListener('change', () => cartOn() ? drawCart() : drawSum()));
 
 // Український номер: 0XX XXX XX XX або +380 XX XXX XX XX; іноземний: + і 10–15 цифр
 function phoneOk(v) {
@@ -1687,22 +1964,25 @@ let tt;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200); }
 let sending = false, orderKey = null, sentSum = '';
 $('#sendBtn').addEventListener('click', () => sendOrder($('#sendBtn')));
+// «@нік» і «name@gmail.com» ідуть в одну колонку таблиці, телефон у свою; чого не вказали, те порожнє
+function reader() {
+  const kind = ctKind(), val = $(CT[kind].inp).value.trim();
+  return { name: $('#name').value.trim(), contact: kind === 'ig' ? '@' + igNick(val) : kind === 'mail' ? val : '', phone: kind === 'tel' ? val : post() ? $('#npPhone').value.trim() : '' };
+}
+const postText = () => document.querySelector('input[name=car]:checked').value + ': ' + $('#np').value.trim();
 async function sendOrder(btn) {
   if (sending) return;
   if (!hasPrice(cur)) { toast('Ціну цієї книги ще уточнюємо, замовити поки не можна'); return; }
   if (!start) { toast('Спершу обери дату в календарі'); $('#cal').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   if (!check()) { const bad = sheet.querySelector('.field.err input:not([type=radio]):not([hidden])'); bad.focus({ preventScroll:true }); bad.scrollIntoView({ block:'center' }); toast(sheet.querySelector('#fName.err, #fContact.err') ? 'Заповни ім’я та один контакт, щоб ми могли з тобою зв’язатися' : 'Для пошти вкажи місто, відділення й телефон отримувача'); return; }
   const r = rentOf(cur, period), dep = depositOf(cur);
-  // «@нік» і «name@gmail.com» ідуть в одну колонку таблиці, телефон у свою; чого не вказали, те порожнє
-  const kind = ctKind(), val = $(CT[kind].inp).value.trim();
-  const contact = kind === 'ig' ? '@' + igNick(val) : kind === 'mail' ? val : '';
-  const phone = kind === 'tel' ? val : post() ? $('#npPhone').value.trim() : '';
+  const kind = ctKind(), { contact, phone } = reader();
   const order = {
     book: `«${cur.title}», ${cur.author}`, bookId: cur.id, bookKey: cur.key || '', owner: cur.owner || '', city: cityOf(cur),
     from: ds(start), to: ds(add(start, period - 1)), days: period,
     dates: `${nice(start)} – ${nice(add(start, period - 1))}`,
     rent: r, deposit: dep,
-    delivery: post() ? document.querySelector('input[name=car]:checked').value + ': ' + $('#np').value.trim() : cur.owner ? 'Зустріч, місто: ' + cityOf(cur) : 'Зустріч в Ужгороді',
+    delivery: post() ? postText() : cur.owner ? 'Зустріч, місто: ' + cityOf(cur) : 'Зустріч в Ужгороді',
     name: $('#name').value.trim(), instagram: contact, phone,
   };
   // один ключ на книгу й дати: якщо відповідь загубилась, повторна відправка (навіть з виправленим телефоном) не створить дубль
@@ -1725,7 +2005,7 @@ async function sendOrder(btn) {
       if (j && j.error === 'busy') taken = j.bookings || [];
       if (j && (j.error === 'gone' || j.error === 'no_price')) gone = j.error;
       if (ok && j && j.id) order.code = j.id;
-      if (ok) orderKey = null;
+      if (ok) { orderKey = null; cartDrop([book]); }
     } catch {}
   }
   sending = false; btn.textContent = label; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy');
@@ -1766,8 +2046,8 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
   const h = a.getAttribute('href'), d = h.length > 1 && document.getElementById(h.slice(1)); if (!d) return;
   // у відкритій книзі перехоплюємо будь-який якір на розділ сайту, поза нею лише питання й політику
-  if (!(sheet.contains(a) && !sheet.contains(d)) && !h.startsWith('#faq-') && !h.startsWith('#privacy')) return;
-  e.preventDefault(); if (sheet.classList.contains('on')) { hideSheet(); hist('replaceState', null, '', location.pathname + location.search); }
+  if (!((sheet.contains(a) && !sheet.contains(d)) || cartBox.contains(a)) && !h.startsWith('#faq-') && !h.startsWith('#privacy')) return;
+  e.preventDefault(); if (sheet.classList.contains('on') || cartOn()) { if (cartOn()) hideCart(); else hideSheet(); hist('replaceState', null, '', location.pathname + location.search); }
   openAt(d); setTimeout(() => d.scrollIntoView({ behavior:'smooth', block:'center' }), 50);
 });
 
@@ -1875,8 +2155,11 @@ async function loadCatalog() {
     });
     const tiers = goodTiers(data.tiers); if (tiers.length) tierTable = tiers;
     if (data.stats) whyStats = data.stats;
+    reviews = (Array.isArray(data.reviews) ? data.reviews : []).filter(x => x && (x.text || x.stars));
+    ratings = data.ratings && typeof data.ratings === 'object' ? data.ratings : {};
     if (data.p2p) p2p = { commission: Number(data.p2p.commission) || 0 };
-    drawReaders(data.reviews);
+    basketOn = data.basket === true; drawBag(); if (cartOn() && !sending) drawCart();
+    drawReaders();
     drawOwn();
     drawTiers(); drawChips(); drawGrid(); buildLib(); drawLib(); whyData();
   } catch (e) { // таблиця недоступна: лишаємо те, що вже показали, і кажемо про це
@@ -1885,12 +2168,12 @@ async function loadCatalog() {
 }
 /* ---------- «Наші читачі» ----------
    Лише справжні дані з таблиці: цифри від 5 оренд, відгуки з аркуша «Відгуки». Немає даних, немає розділу. */
-function drawReaders(list) {
-  const st = whyStats || {}, lent = books.filter(b => b.owner).length, rev = (Array.isArray(list) ? list : []).filter(x => x && x.text).slice(0, 12);
+function drawReaders() {
+  const st = whyStats || {}, lent = books.filter(b => b.owner).length, rev = reviews.slice(0, 6);
   const rentWord = n => n % 10 === 1 && n % 100 !== 11 ? 'оренда' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'оренди' : 'оренд';
   const nums = st.rentals >= 5 ? [[st.rentals, rentWord(st.rentals) + ' уже відбулося'], [st.returned, rentWord(st.returned) + ' завершено'], [lent, booksWord(lent) + ' додали власники']].filter(x => x[0] > 0) : [];
   $('#rdNums').innerHTML = nums.map(([n, t]) => `<div><b>${Number(n)}</b><span>${t}</span></div>`).join('');
-  $('#rdList').innerHTML = rev.map(x => `<figure><blockquote>${esc(x.text)}</blockquote><figcaption>${esc([x.name, x.city, x.book && '«' + String(x.book).replace(/[«»]/g, '') + '»'].filter(Boolean).join(' · '))}</figcaption></figure>`).join('');
+  $('#rdList').innerHTML = rev.map(x => reviewCard(x, true)).join('');
   $('#rdNums').hidden = !nums.length; $('#readers').hidden = !nums.length && !rev.length;
 }
 /* ---------- «Здай свою книгу» ----------
@@ -2024,37 +2307,52 @@ $('#stLogo .logo').addEventListener('click', e => { e.preventDefault(); closeSta
 const shots = (t, at, list) => list && list.length ? `<div class="block"><h4>${t}</h4>${at ? `<p class="sub">Зроблено ${esc(at)}</p>` : ''}<div class="st-shots">${list.map((u, i) => /^data:image\/jpeg;base64,/.test(u) ? `<a href="${esc(u)}" data-shot aria-label="Відкрити фото ${i + 1}"><img src="${esc(u)}" alt="${t}, фото ${i + 1}"></a>` : '').join('')}</div></div>` : '';
 let stanRun = 0;
 function openStan() {
-  const act = location.hash.match(/^#diia\?(a=.+)$/), rv = location.hash.match(/^#vidhuk-(\d{7})-([\w-]+)$/), m = rv || location.hash.match(/^#stan-(\d{7})-(before|after|view)-([\w-]+)$/); if (!m && !act) return false;
+  const act = location.hash.match(/^#diia\?(a=.+)$/), rv = location.hash.match(/^#vidhuky?-(\d{7})-([\w-]+)$/), m = rv || location.hash.match(/^#stan-(\d{7})-(before|after|view)-([\w-]+)$/); if (!m && !act) return false;
   if (sheet.classList.contains('on')) hideSheet();
+  hideCart();
   if (!stan.classList.contains('on')) stanBack = document.activeElement;
   setTimeout(() => stan.focus({ preventScroll:true }), 50);
   stan.classList.add('on'); document.body.classList.add('lock'); setInert(); stan.scrollTop = 0;
-  if (act) loadAct(act[1]); else if (rv) reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
+  if (act) loadAct(act[1]); else if (rv) /^#vidhuky/.test(location.hash) ? reviewMany({ c: m[1], t: m[2] }) : reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
   return true;
 }
 /* ---------- відгук після оренди: #vidhuk-код-підпис. На сайт потрапляє лише після перевірки ---------- */
-function reviewForm(p) {
-  stanRun++; const body = $('#stBody');
-  body.innerHTML = `<h2 id="stH">Як тобі оренда?</h2><p class="lead">Кілька слів допоможуть іншим читачам. Ми перевіримо відгук і покажемо його на сайті.</p>
+const STARS = ['Погано', 'Так собі', 'Нормально', 'Добре', 'Чудово'];
+const RV_ERR = { bad_link: 'Посилання не працює. Відкрий його ще раз із листа повністю.', not_done: 'Відгук можна залишити після завершення оренди.' };
+// замовлення з кількох книг: спершу питаємо скрипт, які саме книги оцінювати
+async function reviewMany(p) {
+  const run = ++stanRun, body = $('#stBody');
+  body.innerHTML = '<h2 id="stH">Відкриваємо…</h2><p class="lead">Це може тривати кілька секунд.</p>';
+  const d = await askScript({ action:'reviewbooks', ...p }); if (run !== stanRun) return;
+  if (d && d.ok && d.books.length) { reviewForm(p, d.books); return; }
+  body.innerHTML = `<h2 id="stH">Форма не відкрилася</h2><p class="lead">${(d && RV_ERR[d.error]) || 'Немає відповіді. Спробуй ще раз.'}</p><button class="btn main" type="button" id="stAgain">Спробувати ще раз</button>`;
+  $('#stAgain').onclick = () => reviewMany(p);
+}
+function reviewForm(p, titles = ['']) {
+  stanRun++; const body = $('#stBody'), many = titles.length > 1, id = (x, k) => x + (k || '');
+  body.innerHTML = `<h2 id="stH">${many ? 'Як тобі книги?' : 'Як тобі книга?'}</h2><p class="lead">${many ? 'Постав зірочки книгам, які ти прочитав або прочитала: вони складають їхній рейтинг. Решту можна пропустити, писати щось необов’язково.' : 'Постав зірочки книзі, яку ти орендував або орендувала: вони складають її рейтинг. Писати щось необов’язково.'}</p>
     <form class="block" id="rvForm" novalidate>
-      <div class="field"><label for="rvText">Твій відгук</label><textarea id="rvText" rows="5" maxlength="600" placeholder="Як пройшла передача, чи сподобалася книга, що варто покращити"></textarea><div class="msg">Напиши хоча б кілька слів</div></div>
-      <div class="field"><label for="rvName">Ім’я, яке буде на сайті</label><input id="rvName" maxlength="60" autocomplete="given-name"><div class="msg">Напиши ім’я або псевдонім</div></div>
+      ${titles.map((title, k) => `<div${many ? ' class="rv-b"' : ''} data-rv><fieldset class="field stars" id="${id('rvStars', k)}"><legend>${title ? `«${esc(title)}»` : 'Твоя оцінка книги'}</legend><div class="st-row">${STARS.map((t, i) => `<label><input type="radio" name="${id('rvStar', k)}" value="${i + 1}" aria-label="${i + 1} з 5, ${t.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg></label>`).join('')}</div><output class="rvWord"></output><div class="msg">Обери від 1 до 5 зірочок</div></fieldset>
+      <div class="field"><label for="${id('rvText', k)}">Кілька слів (необов’язково)</label><textarea id="${id('rvText', k)}" rows="${many ? 3 : 5}" maxlength="600" placeholder="Чим сподобалася книга, кому її порадиш, як пройшла оренда"></textarea></div></div>`).join('')}
+      <div class="field"><label for="rvName">Ім’я для сайту (необов’язково)</label><input id="rvName" maxlength="60" autocomplete="given-name" aria-describedby="rvNameHint"><p class="hint" id="rvNameHint">Якщо не вкажеш, напишемо «Читач RentARead».</p></div>
       <div class="field"><label for="rvCity">Місто (необов’язково)</label><input id="rvCity" maxlength="60" autocomplete="address-level2"></div>
-      <label class="agree" id="rvAgreeBox"><input type="checkbox" id="rvAgree"><span>Дозволяю показати на сайті мій відгук, це ім’я, місто й назву книги. <a href="#privacy">Політика конфіденційності</a></span></label>
+      <label class="agree" id="rvAgreeBox"><input type="checkbox" id="rvAgree"><span>Дозволяю показати на сайті мою оцінку, відгук, ім’я, місто й назву книги. <a href="#privacy">Політика конфіденційності</a></span></label>
       <button class="btn main" type="submit" id="rvSend">Надіслати відгук</button><div id="rvMsg" role="status"></div></form>`;
-  const T = $('#rvText'), N = $('#rvName'), A = $('#rvAgree'); let wait = false;
-  [T, N].forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('err')));
+  const N = $('#rvName'), A = $('#rvAgree'); let wait = false;
+  const parts = [...body.querySelectorAll('[data-rv]')].map(box => ({ F: box.querySelector('.stars'), T: box.querySelector('textarea'), word: box.querySelector('.rvWord') }));
+  const val = x => Number(x.F.querySelector(':checked')?.value) || 0;
+  parts.forEach(x => x.F.addEventListener('change', () => { parts.forEach(y => y.F.classList.remove('err')); x.F.querySelectorAll('label').forEach((l, i) => l.classList.toggle('on', i < val(x))); x.word.textContent = STARS[val(x) - 1]; }));
   A.addEventListener('change', () => $('#rvAgreeBox').classList.remove('err'));
   $('#rvForm').addEventListener('submit', async e => {
     e.preventDefault(); if (wait) return;
-    T.closest('.field').classList.toggle('err', T.value.trim().length < 5); N.closest('.field').classList.toggle('err', !N.value.trim()); $('#rvAgreeBox').classList.toggle('err', !A.checked);
-    const bad = body.querySelector('.err textarea,.err input'); if (bad) { bad.focus(); if (bad === A) toast('Постав позначку, щоб ми могли показати відгук'); return; }
+    parts.forEach((x, i) => x.F.classList.toggle('err', !val(x) && (!!x.T.value.trim() || (!i && !parts.some(val))))); $('#rvAgreeBox').classList.toggle('err', !A.checked);
+    const bad = body.querySelector('.err input'); if (bad) { bad.focus(); toast(bad === A ? 'Постав позначку, щоб ми могли показати відгук' : 'Обери від 1 до 5 зірочок'); return; }
     const btn = $('#rvSend'), label = btn.textContent; wait = true; btn.textContent = 'Надсилаємо…'; btn.setAttribute('aria-busy', 'true');
-    const j = await send({ action:'review', ...p, text: T.value.trim(), name: N.value.trim(), city: $('#rvCity').value.trim(), agree: true });
-    wait = false; if (!T.isConnected) return;
+    const j = await send({ action:'review', ...p, ...(many ? { items: parts.map((x, i) => ({ i, stars: val(x), text: x.T.value.trim() })).filter(x => x.stars) } : { stars: val(parts[0]), text: parts[0].T.value.trim() }), name: N.value.trim(), city: $('#rvCity').value.trim(), agree: true });
+    wait = false; if (!N.isConnected) return;
     if (j && j.ok) { stan.scrollTop = 0; body.innerHTML = '<h2 id="stH">Дякуємо за відгук!</h2><p class="lead">Ми прочитаємо його й покажемо на сайті. Передумаєш, напиши нам, і ми його приберемо.</p>'; stan.focus({ preventScroll:true }); return; }
     btn.textContent = label; btn.removeAttribute('aria-busy');
-    $('#rvMsg').innerHTML = `<div class="alert">${j && j.error === 'bad_link' ? 'Посилання не працює. Відкрий його ще раз із листа повністю.' : j && j.error === 'not_done' ? 'Відгук можна залишити після завершення оренди.' : 'Не вдалося надіслати. Текст не зник, спробуй ще раз.'}</div>`;
+    $('#rvMsg').innerHTML = `<div class="alert">${(j && RV_ERR[j.error]) || 'Не вдалося надіслати. Оцінка й текст не зникли, спробуй ще раз.'}</div>`;
   });
 }
 /* ---------- кнопки з листів для RentARead: #diia?… Сторінку готує скрипт, він же перевіряє підпис посилання ---------- */
@@ -2131,6 +2429,7 @@ loadCatalog().finally(() => {
   if (stan.classList.contains('on')) return;
   // книгу вже відкрили, поки вантажився каталог: не відкриваємо її вдруге (інакше скинуться дати й «Назад» треба тиснути двічі)
   if (sheet.classList.contains('on')) { if (!sending && !$('#done').classList.contains('on')) syncSheet(); return; }
+  if (location.hash === CART_HASH) { if (basketOn) openCart(false); else hist('replaceState', null, '', location.pathname + location.search); return; }
   const m = location.hash.match(/^#book-(\d+)$/); if (m) { hist('replaceState', null, '', location.pathname + location.search); openSheet(+m[1]); } });
 }
 </script>
