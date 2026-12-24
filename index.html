@@ -459,6 +459,8 @@ header .logo span,.logo span{color:#F07A1A}
 .ph.on b{position:absolute;left:0;right:0;bottom:0;background:rgba(42,24,16,.78);color:#fff;padding:4px;font-size:.74rem;pointer-events:none}
 .field.err .ph:not(.on):not(.opt){border-color:var(--busy)}
 .st-body{max-width:760px;margin:0 auto;padding:28px 16px 60px;display:grid;gap:18px}
+.act{overflow-wrap:anywhere}
+.act pre{margin:0;overflow:visible}
 .st-body h2{font-size:clamp(1.6rem,4.6vw,2.2rem)}
 .st-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .st-shots a{display:block;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--bg2)}
@@ -2022,12 +2024,12 @@ $('#stLogo .logo').addEventListener('click', e => { e.preventDefault(); closeSta
 const shots = (t, at, list) => list && list.length ? `<div class="block"><h4>${t}</h4>${at ? `<p class="sub">Зроблено ${esc(at)}</p>` : ''}<div class="st-shots">${list.map((u, i) => /^data:image\/jpeg;base64,/.test(u) ? `<a href="${esc(u)}" data-shot aria-label="Відкрити фото ${i + 1}"><img src="${esc(u)}" alt="${t}, фото ${i + 1}"></a>` : '').join('')}</div></div>` : '';
 let stanRun = 0;
 function openStan() {
-  const rv = location.hash.match(/^#vidhuk-(\d{7})-([\w-]+)$/), m = rv || location.hash.match(/^#stan-(\d{7})-(before|after|view)-([\w-]+)$/); if (!m) return false;
+  const act = location.hash.match(/^#diia\?(a=.+)$/), rv = location.hash.match(/^#vidhuk-(\d{7})-([\w-]+)$/), m = rv || location.hash.match(/^#stan-(\d{7})-(before|after|view)-([\w-]+)$/); if (!m && !act) return false;
   if (sheet.classList.contains('on')) hideSheet();
   if (!stan.classList.contains('on')) stanBack = document.activeElement;
   setTimeout(() => stan.focus({ preventScroll:true }), 50);
   stan.classList.add('on'); document.body.classList.add('lock'); setInert(); stan.scrollTop = 0;
-  if (rv) reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
+  if (act) loadAct(act[1]); else if (rv) reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
   return true;
 }
 /* ---------- відгук після оренди: #vidhuk-код-підпис. На сайт потрапляє лише після перевірки ---------- */
@@ -2054,6 +2056,19 @@ function reviewForm(p) {
     btn.textContent = label; btn.removeAttribute('aria-busy');
     $('#rvMsg').innerHTML = `<div class="alert">${j && j.error === 'bad_link' ? 'Посилання не працює. Відкрий його ще раз із листа повністю.' : j && j.error === 'not_done' ? 'Відгук можна залишити після завершення оренди.' : 'Не вдалося надіслати. Текст не зник, спробуй ще раз.'}</div>`;
   });
+}
+/* ---------- кнопки з листів для RentARead: #diia?… Сторінку готує скрипт, він же перевіряє підпис посилання ---------- */
+async function loadAct(q) {
+  const run = ++stanRun, body = $('#stBody'), go = /&go=1$/.test(q);
+  body.innerHTML = `<h2 id="stH">${go ? 'Зберігаємо…' : 'Відкриваємо…'}</h2><p class="lead">Це може тривати кілька секунд.</p>`; stan.scrollTop = 0;
+  let d = null; try { d = await (await fetch(ORDER_URL + '?' + q + '&f=json', { cache:'no-store' })).json(); } catch {}
+  if (run !== stanRun) return;
+  if (!d || !d.ok) {
+    body.innerHTML = `<h2 id="stH">Немає відповіді</h2><p class="lead">${go ? 'Зміна могла вже зберегтися. Перевір поточний статус.' : 'Перевір інтернет і спробуй ще раз.'}</p><button class="btn main" type="button" id="stAgain">${go ? 'Перевірити статус' : 'Спробувати ще раз'}</button>`;
+    $('#stAgain').onclick = () => loadAct(q.replace(/&go=1$/, '')); return;
+  }
+  body.innerHTML = `<h2 id="stH">${esc(d.title)}</h2><div class="block act">${d.html}</div>`; stan.focus({ preventScroll:true });
+  body.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const v = new URLSearchParams(new FormData(f)); v.delete('go'); loadAct(v + '&go=1'); }));
 }
 async function loadStan(p) {
   const run = ++stanRun, body = $('#stBody'), say = (h, t, more = '') => { const had = body.contains(document.activeElement); body.innerHTML = `<h2 id="stH">${h}</h2><p class="lead">${t}</p>${more}`; if (had) stan.focus({ preventScroll:true }); };
