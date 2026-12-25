@@ -105,11 +105,11 @@ header .btn{margin-left:auto;min-height:42px;padding:0 16px}
 .lib:active{cursor:grabbing}
 .lib .scene{position:absolute;inset:0;perspective:620px;overflow:hidden}
 .lib::before{content:"";position:absolute;inset:-1px 0 auto;height:14%;z-index:3;pointer-events:none;background:linear-gradient(var(--bg),transparent)}
+/* по боках книги плавно розчиняються у тлі: шар нерухомий, тож нічого не блимає */
+.lib::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 16% 84%,var(--bg))}
 .lib .ring{position:absolute;left:50%;top:46%;transform-style:preserve-3d;will-change:transform}
 .lib .bk{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lib .bk .cover{width:100%;height:100%;aspect-ratio:auto;container-type:size}
-/* --d: затемнення книг по боках */
-.lib .bk::after{content:"";position:absolute;inset:0;border-radius:2px 4px 4px 2px;background:#120803;opacity:var(--d,0)}
 .lib .arrows{position:absolute;top:46%;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:4;pointer-events:none;transform:translateY(-50%)}
 .lib .arrows button{pointer-events:auto;width:48px;height:48px;border:1px solid rgba(243,230,210,.25);display:grid;place-items:center;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
 .lib .arrows svg{width:18px;height:18px}
@@ -120,6 +120,7 @@ header .btn{margin-left:auto;min-height:42px;padding:0 16px}
 .lcap .w.no{background:var(--busy-bg);color:var(--busy)}
 .lcap .btn{min-height:46px}
 .lcap small{line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:699px){.lcap small{white-space:normal}}
 .lhint{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;font-size:.8rem;opacity:.8;white-space:nowrap}
 
 /* ---------- обкладинка ---------- */
@@ -1402,8 +1403,6 @@ function drawLib() {
     const rel = lnorm(el._a + L.rot), far = Math.abs(rel), off = far > 75;
     if (el._off !== off) { el._off = off; el.style.visibility = off ? 'hidden' : ''; }
     if (off) continue;
-    const d = Math.round(far / 15); // затемнення міняємо сходинками, щоб не перемальовувати книги щокадру
-    if (el._d !== d) { el._d = d; el.style.setProperty('--d', d * .125); }
     if (el._mid && far < bestD) { bestD = far; best = el._id; }
   }
   if (best !== null && best !== L.active) {
