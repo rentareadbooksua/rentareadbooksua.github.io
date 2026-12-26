@@ -497,6 +497,9 @@ body:has(#ck:not([hidden])) .feed{top:78px;bottom:auto}
 .st-body{max-width:760px;margin:0 auto;padding:28px 16px 60px;display:grid;gap:18px}
 .act{overflow-wrap:anywhere}
 .act pre{margin:0;overflow:visible}
+.ord-t{display:flex;flex-wrap:wrap;gap:8px}.ord-l{display:grid;gap:14px}.ord{display:grid;gap:8px}.ord h3{font-size:1.1rem;margin:0}.ord p{margin:0}.ord ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.93rem;color:var(--muted)}
+.ord-h{display:flex;justify-content:space-between;align-items:center;gap:10px}.ord-h .pill{position:static}.ord-h small{color:var(--muted)}.ord-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ord-b:empty,.ord-m:empty{display:none}.ord-b p{width:100%;font-weight:600}.ord pre{white-space:pre-wrap;font:inherit;font-weight:400;margin:10px 0;overflow-wrap:anywhere}
+.ord-x{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ord a:not(.btn){color:inherit;font-weight:600}
 .st-body h2{font-size:clamp(1.6rem,4.6vw,2.2rem)}
 .st-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .st-shots a{display:block;aspect-ratio:3/4;border-radius:4px;overflow:hidden;background:var(--bg2)}
@@ -793,9 +796,9 @@ body.lock .toast{bottom:92px}
     <div class="head"><h2>Як це працює</h2><p class="lead">Без реєстрації, за кілька хвилин.</p></div>
     <div class="steps">
       <div class="step" id="how-1"><div class="n">1</div><h3>Обираєш книгу й дати</h3><p>Календар показує, коли книга вільна, і рахує ціну за обраний термін.</p></div>
-      <div class="step" id="how-2"><div class="n">2</div><h3>Натискаєш «Замовити»</h3><p>Протягом дня ми підтверджуємо дати: в Instagram, листом або телефоном, як тобі зручно.</p></div>
-      <div class="step" id="how-3"><div class="n">3</div><h3>Оплачуєш оренду й заставу</h3><p>Реквізити надішлемо після підтвердження, на самому сайті платити не треба. Заставу повертаємо, коли книга повернулася в тому самому стані.</p></div>
-      <div class="step" id="how-4"><div class="n">4</div><h3>Читаєш і повертаєш</h3><p>Нашу книгу: на зустрічі в Ужгороді або поштою. Книгу іншого власника: лише йому в руки. Хочеш читати довше? <a href="#faq-extend">Напиши нам заздалегідь</a>, і продовжимо, якщо книгу ніхто не чекає.</p></div>
+      <div class="step" id="how-2"><div class="n">2</div><h3>Натискаєш «Замовити»</h3><p>Протягом дня ми підтверджуємо дати листом на твою пошту.</p></div>
+      <div class="step" id="how-3"><div class="n">3</div><h3>Оплачуєш оренду й заставу</h3><p>Зустріч в Ужгороді: платиш на місці, готівкою або на картку. Пошта: реквізити надішлемо після підтвердження. Книга іншого власника: спершу домовляєшся з ним про зустріч, а потім оплачуєш нам за реквізитами. На самому сайті платити не треба. Заставу повертаємо, коли книга повернулася в тому самому стані.</p></div>
+      <div class="step" id="how-4"><div class="n">4</div><h3>Читаєш і повертаєш</h3><p>Нашу книгу: на зустрічі в Ужгороді або поштою. Книгу іншого власника: лише йому в руки. Хочеш читати довше? <a href="#faq-extend">Повідом нам</a> щонайменше за два дні до останнього дня читання, і ми продовжимо термін, якщо книгу ніхто не чекає.</p></div>
     </div>
     <p class="how-own">Маєш книги, які вже прочитано? <a href="#owners">Здай їх в оренду у своєму місті</a>, а ми будемо гарантом для обох сторін.</p>
   </div>
@@ -809,8 +812,8 @@ body.lock .toast{bottom:92px}
     <div class="tiers" id="tiers"></div>
     <div class="rules">
       <div id="rule-deposit"><b>Застава <span id="depPct">≈ 90%</span> ціни книги</b><p>Повертаємо повністю, якщо книга без плям, підкреслень і загнутих куточків. <a href="#faq-deposit">Коли саме</a></p></div>
-      <div id="rule-extend"><b>Продовження за тарифом</b><p>Кожен додатковий день за ціною продовження з картки твого тарифу. Напиши до кінця терміну. Якщо книгу вже забронювали, запропонуємо іншу.</p></div>
-      <div id="rule-delivery"><b>Передача</b><p><b>Наші книги.</b> Зустріч в Ужгороді: 0 грн. Інші міста: Нова пошта або Укрпошта за тарифом перевізника.</p><p><b>Книги інших власників.</b> Лише з рук у руки в їхньому місті: 0 грн.</p><p><b>Коли книга буде в тебе.</b> Зустріч: найраніше наступного дня після замовлення. Пошта: через 2 дні. Замовлення після 18:00 рахуємо як завтрашнє.</p></div>
+      <div id="rule-extend"><b>Продовження за тарифом</b><p>Кожен додатковий день за ціною продовження з картки твого тарифу. Повідом нам щонайменше за два дні до останнього дня читання. Якщо книгу вже забронювали, запропонуємо іншу.</p></div>
+      <div id="rule-delivery"><b>Передача</b><p><b>Наші книги.</b> Зустріч в Ужгороді: 0 грн, оренду й заставу оплачуєш на місці. Інші міста: Нова пошта або Укрпошта за тарифом перевізника.</p><p><b>Книги інших власників.</b> Лише з рук у руки в їхньому місті: 0 грн.</p><p><b>Коли книга буде в тебе.</b> Зустріч: найраніше наступного дня після замовлення. Пошта: через 2 дні. Замовлення після 18:00 рахуємо як завтрашнє.</p></div>
       <div id="rule-late"><b>2 дні в запасі, безкоштовно</b><p>Останній день оренди: день, коли повертаєш книгу або відправляєш її поштою. Не встигаєш на зустріч? Маєш ще 2 дні, за них не доплачуєш. Дорогу поштою назад теж не рахуємо. <a href="#faq-late">Як це працює</a></p></div>
       <div id="rule-loss"><b>Втрата або псування</b><p>За незначне пошкодження утримуємо 10% ціни книги, за помітне 30%. Якщо книгу втрачено або читати її вже не можна, читач компенсує повну ціну: заставу й різницю. Стан книг інших власників порівнюємо за фото до і після. <a href="#faq-wear">Таблиця з прикладами</a></p></div>
     </div>
@@ -822,7 +825,7 @@ body.lock .toast{bottom:92px}
     <div class="head"><h2>Здай свою книгу в оренду</h2><p class="lead">Прочитана книга може заробляти замість того, щоб припадати пилом. Передаєш її з рук у руки у своєму місті, тож за доставку ніхто не платить, а RentARead тримає заставу як гарант.</p></div>
     <h3 class="eco-h" id="own-how">Як працює гарантія</h3>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Читач платить нам</h3><p>Оренду й заставу читач переказує RentARead, а не незнайомій людині.</p></div>
+      <div class="step"><div class="n">1</div><h3>Ви домовляєтеся, читач платить нам</h3><p>Після підтвердження ти й читач отримуєте контакти одне одного. Коли домовилися про зустріч, читач переказує оренду й заставу RentARead, а не незнайомій людині.</p></div>
       <div class="step"><div class="n">2</div><h3>Ти фотографуєш книгу</h3><p>На зустрічі у твоєму місті, перед тим як віддати книгу, робиш фото й показуєш їх читачеві. Без фото книгу не передаємо.</p></div>
       <div class="step"><div class="n">3</div><h3>Книга повертається</h3><p>Порівнюєш її з фото й натискаєш «Усе гаразд» або описуєш, що не так.</p></div>
       <div class="step"><div class="n">4</div><h3>Ми розраховуємось</h3><p>Після твого підтвердження повертаємо заставу читачеві й переказуємо тобі гроші за оренду. Собі залишаємо <span class="own-pct">15%</span>. Якщо є зауваження, порівнюємо фото до і після, а суму беремо з <a href="#faq-wear">таблиці пошкоджень</a>.</p></div>
@@ -856,7 +859,7 @@ body.lock .toast{bottom:92px}
       </div>
       <label class="agree" id="ofOwnBox"><input type="checkbox" id="ofOwn"><span>Книга є моєю власністю й відповідає стану на фото.</span></label>
       <label class="agree" id="ofAgreeBox"><input type="checkbox" id="ofAgree"><span>Я даю згоду на обробку фото книги та моїх персональних даних. <a href="#privacy">Політика конфіденційності</a></span></label>
-      <p class="own-note">Твій контакт не публікуємо: його бачить команда RentARead, а читач лише після оплати.</p>
+      <p class="own-note">Твій контакт не публікуємо: його бачить команда RentARead, а читач лише після того, як ми підтвердимо його замовлення.</p>
       <button class="btn main" id="ofSend" type="submit">Надіслати книгу на перевірку</button>
       <div id="ofMsg" role="status"></div>
     </form>
@@ -962,9 +965,9 @@ body.lock .toast{bottom:92px}
       <details><summary>Що, якщо книга зайнята на мої дати?</summary><p>У календарі зайняті дні закреслені. Обери найближчу вільну дату або напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>, і ми скажемо, коли книга звільниться.</p></details>
       <details><summary>Можна взяти кілька книг одразу?</summary><p>Так. Обери дати кожної книги й натисни «У торбинку». Книги RentARead на однакові дати підуть одним замовленням і однією посилкою. Якщо дати різні, це будуть окремі замовлення. Книга іншого власника завжди йде окремо, бо її передає він сам.</p></details>
       <details><summary>Де в Ужгороді зустрічаємось?</summary><p>У центрі міста або в іншому зручному для тебе місці. Точне місце й час узгодимо, коли підтвердимо замовлення.</p></details>
-      <details id="faq-extend"><summary>Як продовжити оренду?</summary><p>До кінця терміну напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. Кожен додатковий день коштує за ціною продовження твого тарифу (вона вказана в розділі «Ціни й умови»). Якщо на книгу вже є наступна бронь, запропонуємо іншу книгу або домовимось про інший варіант.</p></details>
+      <details id="faq-extend"><summary>Як продовжити оренду?</summary><p>Повідом нам щонайменше за два дні до останнього дня читання: у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. Кожен додатковий день коштує за ціною продовження твого тарифу (вона вказана в розділі «Ціни й умови»). Якщо на книгу вже є наступна бронь, запропонуємо іншу книгу або домовимось про інший варіант.</p></details>
       <details id="faq-late"><summary>Що, коли я не встигаю повернути книгу вчасно?</summary><p><b>На зустрічі:</b> після останнього дня оренди маєш ще 2 дні, щоб повернути книгу. Це безкоштовно, просто напиши нам, коли тобі зручно. Наприклад, оренда до 14 грудня: повернути можна 15 або 16 грудня без доплати.</p><p><b>Поштою:</b> відправ книгу в останній день оренди. Дні, поки вона їде до нас, в оренду не входять, і за них не платиш.</p><p><b>Потрібно більше часу?</b> Якщо книга лишається в тебе довше за ці 2 дні, кожен наступний день рахуємо за ціною продовження твого тарифу. Краще <a href="#faq-extend">продовжити заздалегідь</a>: наступний читач може вже чекати на книгу.</p></details>
-      <details id="faq-privacy"><summary>Що ви робите з моїми даними?</summary><p>Просимо ім’я та один контакт на твій вибір (Instagram, електронна пошта або телефон), а для доставки ще й оператора (Нова пошта або Укрпошта), телефон отримувача, місто та відділення. Використовуємо їх лише для твого замовлення, не продаємо й не надсилаємо реклами. Дані бачить наша команда, перевізник отримує лише потрібне для посилки, а власник і читач книги отримують контакти одне одного після оплати. Щоб видалити свої дані, напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. <a href="#privacy">Повна політика конфіденційності</a></p></details>
+      <details id="faq-privacy"><summary>Що ви робите з моїми даними?</summary><p>Просимо ім’я, електронну пошту й телефон, нік в Instagram за бажанням, а для доставки ще й оператора (Нова пошта або Укрпошта), місто та відділення. На пошту надсилаємо листи про замовлення, а телефон потрібен для зустрічі або посилки. Використовуємо їх лише для твого замовлення, не продаємо й не надсилаємо реклами. Дані бачить наша команда, перевізник отримує лише потрібне для посилки, а власник і читач книги отримують контакти одне одного, коли ми підтвердили замовлення. Щоб видалити свої дані, напиши нам у <a href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Direct</a>, на <a href="mailto:rentareadbooksua@gmail.com">пошту</a> або за номером <a href="tel:+380979970664">097 997 06 64</a>. <a href="#privacy">Повна політика конфіденційності</a></p></details>
       <h3 class="eco-h">Застава й пошкодження</h3>
       <details id="faq-deposit"><summary>Коли я отримаю заставу назад?</summary><p><b>На зустрічі:</b> того ж дня, готівкою або переказом на картку. <b>Поштою:</b> того ж дня, коли ми забрали посилку й оглянули книгу. <b>Книга іншого власника:</b> власник має 24 години після повернення, щоб перевірити книгу. Заставу переказуємо не пізніше наступного дня після його підтвердження. Якщо він мовчить довше, напиши нам: переконаємося, що книга в нього, і повернемо заставу без його відповіді.</p></details>
       <details id="faq-wear"><summary>Що вважається нормальним зносом, а що псуванням?</summary><p>Порівнюємо книгу з фото до передачі або з описом її стану й беремо рівень із таблиці. Відсоток рахуємо від ціни книги, яку видно на її сторінці.</p>
@@ -976,7 +979,7 @@ body.lock .toast{bottom:92px}
         </tbody></table></div>
         <p>Якщо пошкоджень кілька, беремо один, найвищий рівень, а не додаємо їх. Якщо з фото не ясно, який це рівень, обираємо нижчий. Якщо не видно, що пошкодження з’явилося під час оренди, нічого не утримуємо.</p></details>
       <details id="faq-loss"><summary>Скільки я заплачу, якщо книгу зіпсовано або втрачено?</summary><p>Не більше за повну ціну книги, яку видно на її сторінці. Якщо книгу пошкоджено, утримуємо 10% або 30% її ціни за <a href="#faq-wear">таблицею пошкоджень</a>, а решту застави повертаємо. Якщо її втрачено або читати її вже не можна, утримуємо всю заставу, а різницю до ціни книги читач доплачує. Наприклад, книга коштує 500 грн, а застава 450 грн: доплатити треба 50 грн.</p></details>
-      <details id="faq-post"><summary>Хто відповідає, якщо книгу пошкодила пошта?</summary><p>Оглянь посилку у відділенні, перш ніж забрати. Якщо книгу пошкоджено в дорозі, склади акт із працівником пошти й того ж дня надішли нам фото: ти за це не відповідаєш. Коли відправляєш книгу назад, запакуй її щільно й вкажи оголошену вартість, не меншу за ціну книги. Якщо її пошкодять у дорозі до нас і це підтвердить акт, ти за це не відповідаєш.</p></details>
+      <details id="faq-post"><summary>Хто відповідає, якщо книгу пошкодила пошта?</summary><p>Оглянь посилку у відділенні, перш ніж забрати. Якщо книгу пошкоджено в дорозі, того ж дня надішли нам фото: ти за це не відповідаєш. Коли відправляєш книгу назад, сфотографуй її, запакуй щільно й вкажи оголошену вартість, не меншу за ціну книги. Якщо її пошкодять у дорозі до нас, а на твоїх фото вона ціла, ти за це не відповідаєш.</p></details>
       <h3 class="eco-h">Книги інших власників</h3>
       <details id="faq-owner"><summary>Хто тримає заставу, якщо книга від іншого власника?</summary><p>Ми. Читач переказує оренду й заставу RentARead, а не власнику. Коли книга повернулася і власник підтвердив, що вона в такому самому стані, ми повертаємо заставу читачеві, а власнику переказуємо гроші за оренду. Собі залишаємо <span class="own-pct">15%</span> від цієї оплати.</p></details>
       <details id="faq-photos"><summary>Навіщо фотографувати книгу перед передачею?</summary><p>Це обов’язково і захищає обох. Власник фотографує обкладинку з двох боків, сторінки й усі помітні сліди, а читач бачить ці фото. Після повернення книгу порівнюють саме з ними, тож ніхто не відповідає за те, що було раніше.</p></details>
@@ -987,14 +990,14 @@ body.lock .toast{bottom:92px}
 
 <section id="privacy" class="policy">
   <div class="wrap">
-    <div class="head"><h2>Політика конфіденційності</h2><p class="lead">Оновлено 23 грудня 2026.</p></div>
+    <div class="head"><h2>Політика конфіденційності</h2><p class="lead">Оновлено 26 грудня 2026.</p></div>
     <div class="faq pol-box"><details id="polBox"><summary>Читати політику</summary>
     <div class="pol-grid">
       <div id="privacy-who"><h3>Хто обробляє дані</h3><p>Володілець персональних даних: проєкт RentARead (Гриценко Д. Д., м. Ужгород). Ми вирішуємо, які дані збирати й навіщо. З усіх питань: <a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a>, <a href="tel:+380979970664">+380 97 997 06 64</a>, Instagram <a href="https://instagram.com/rentaread.ua" target="_blank" rel="noopener">@rentaread.ua</a>.</p></div>
-      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, один контакт на ваш вибір (нікнейм в Instagram, адреса електронної пошти або номер телефону), обрана книга й дати оренди. Для доставки поштою додатково запитуємо номер телефону отримувача, поштового оператора, місто та номер відділення. Від власників, які здають свої книги: ім’я, місто, електронну пошту, телефон або нікнейм в Instagram, дані про книгу та її фото. Під час оренди такої книги зберігаємо фото її стану до передачі й після повернення та зауваження власника. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: оцінка, а також текст, ім’я й місто, якщо ви їх вкажете. Публікуємо його лише за вашою згодою.</p></div>
-      <div id="privacy-goal"><h3>Мета обробки</h3><p>Дані використовуються виключно для виконання вашого замовлення — підтвердження бронювання, узгодження передачі або відправлення книги, нагадування про терміни повернення та повернення застави. Дані власників потрібні, щоб розмістити книгу в каталозі, організувати передачу й розрахуватися за оренду, а фото стану — щоб вирішити, чи повертається застава повністю. Контакт із запиту на книгу потрібен лише для відповіді на нього.</p><p><b>Підстави:</b> для оренди ми обробляємо дані, щоб укласти й виконати домовленість із вами, а для заявки власника, запиту на книгу й відгуку — за вашою згодою. Без контакту ми не зможемо підтвердити замовлення.</p></div>
+      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, адреса електронної пошти, номер телефону, нікнейм в Instagram (за бажанням), обрана книга й дати оренди. Для доставки поштою додатково запитуємо поштового оператора, місто та номер відділення. Від власників, які здають свої книги: ім’я, місто, електронну пошту, телефон або нікнейм в Instagram, дані про книгу та її фото. Під час оренди такої книги зберігаємо фото її стану до передачі й після повернення та зауваження власника. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: оцінка, а також текст, ім’я й місто, якщо ви їх вкажете. Публікуємо його лише за вашою згодою.</p></div>
+      <div id="privacy-goal"><h3>Мета обробки</h3><p>Дані використовуються виключно для виконання вашого замовлення — підтвердження бронювання, узгодження передачі або відправлення книги, нагадування про терміни повернення та повернення застави. Дані власників потрібні, щоб розмістити книгу в каталозі, організувати передачу й розрахуватися за оренду, а фото стану — щоб вирішити, чи повертається застава повністю. Контакт із запиту на книгу потрібен лише для відповіді на нього.</p><p><b>Підстави:</b> для оренди ми обробляємо дані, щоб укласти й виконати домовленість із вами, а для заявки власника, запиту на книгу й відгуку — за вашою згодою. Без пошти й телефону ми не зможемо підтвердити замовлення: на пошту надходять листи про нього, а телефон потрібен для зустрічі або посилки.</p></div>
       <div id="privacy-store"><h3>Зберігання та доступ</h3><p>Замовлення зберігаються в Google Таблиці, до якої з людей має доступ лише команда проєкту. Сповіщення про нові заявки надходять на робочу пошту. Фото стану книг зберігаються на Google Диску проєкту, їх бачать команда проєкту, власник і читач цієї книги за особистим посиланням. Дані й фото завершених замовлень і запити на книги зберігаються в архіві протягом 12 місяців, після чого видаляються. На сайті видно ім’я власника, місто, опис і фото книги з заявки, контакти власника не публікуються.</p></div>
-      <div id="privacy-third"><h3>Кому передаються дані</h3><p>Ми не продаємо персональні дані й не використовуємо їх для рекламних розсилок. Їх отримують лише ті, без кого сервіс не працює:</p><ul><li><b>Google</b> надає інфраструктуру й обробляє дані за нашим дорученням: Таблиці (замовлення, заявки, запити, відгуки), Диск (фото книг), Apps Script (приймає дані з форм сайту) і Gmail (листи).</li><li><b>GitHub (GitHub Pages)</b> розміщує сайт і, як будь-який хостинг, бачить IP-адресу та технічні дані браузера. Дані з форм туди не потрапляють.</li><li><b>Нова пошта або Укрпошта</b> отримує ім’я, телефон і відділення, якщо ви обрали доставку.</li><li><b>Власник і читач книги</b> отримують ім’я й контакт одне одного після оплати, щоб домовитися про зустріч.</li></ul><p>Сервери Google і GitHub можуть бути за межами України, зокрема в США та країнах ЄС. Якщо ви пишете нам в Instagram, повідомлення обробляє також Meta за своїми правилами.</p></div>
+      <div id="privacy-third"><h3>Кому передаються дані</h3><p>Ми не продаємо персональні дані й не використовуємо їх для рекламних розсилок. Їх отримують лише ті, без кого сервіс не працює:</p><ul><li><b>Google</b> надає інфраструктуру й обробляє дані за нашим дорученням: Таблиці (замовлення, заявки, запити, відгуки), Диск (фото книг), Apps Script (приймає дані з форм сайту) і Gmail (листи).</li><li><b>GitHub (GitHub Pages)</b> розміщує сайт і, як будь-який хостинг, бачить IP-адресу та технічні дані браузера. Дані з форм туди не потрапляють.</li><li><b>Нова пошта або Укрпошта</b> отримує ім’я, телефон і відділення, якщо ви обрали доставку.</li><li><b>Власник і читач книги</b> отримують ім’я й контакти одне одного (пошту, телефон, нікнейм в Instagram, якщо його вказано) після підтвердження замовлення, щоб домовитися про зустріч.</li></ul><p>Сервери Google і GitHub можуть бути за межами України, зокрема в США та країнах ЄС. Якщо ви пишете нам в Instagram, повідомлення обробляє також Meta за своїми правилами.</p></div>
       <div id="privacy-cookie"><h3>Файли cookie та сторонні сервіси</h3><p id="gaText">Сайт не використовує рекламу, аналітику чи cookie для відстеження користувачів. Для роботи сайту використовуються Google Fonts (шрифти, Google бачить IP-адресу) та Google Apps Script (завантаження каталогу й прийом замовлень).</p><p>Список книг у торбинці зберігається лише у вашому браузері й зникає після замовлення.</p></div>
       <div id="privacy-rights"><h3>Ваші права</h3><p>Ви можете дізнатися, які ваші дані ми маємо, звідки вони й кому передані, виправити їх, вимагати видалення, заперечити проти обробки або відкликати згоду. Напишіть нам на <a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a> або в Direct, відповімо не пізніше ніж за 30 днів. Якщо вважаєте, що ваші права порушено, можна звернутися до Уповноваженого Верховної Ради України з прав людини або до суду.</p></div>
     </div></details></div>
@@ -1003,7 +1006,7 @@ body.lock .toast{bottom:92px}
 
 </main>
 
-<footer><div class="wrap"><a class="logo" href="#top" aria-label="RentARead, на початок"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(0.0 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(16.36 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(32.73 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(49.09 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(65.45 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(81.82 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(98.18 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(114.55 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(130.91 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(147.27 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(163.64 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(180.0 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(196.36 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(212.73 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(229.09 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(245.45 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(261.82 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(278.18 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(294.55 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(310.91 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(327.27 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(343.64 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><circle cx="50" cy="50" r="19" fill="#2E1A10"/><circle cx="50" cy="50" r="16" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="13" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="7.5" fill="#F07A1A"/><circle cx="50" cy="50" r="2.2" fill="#FFF3E6"/></svg><b>Rent<span>A</span>Read</b></a><a href="https://instagram.com/rentaread.ua" target="_blank" rel="noopener">Instagram @rentaread.ua</a><a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a><a href="tel:+380979970664">+380 97 997 06 64</a><span>Ужгород · доставка по Україні</span><a href="#privacy">Конфіденційність</a><a href="#" class="ck-open" hidden>Cookie</a></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top" aria-label="RentARead, на початок"><svg aria-hidden="true" viewBox="0 0 100 100"><g transform="rotate(0.0 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(16.36 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(32.73 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(49.09 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(65.45 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(81.82 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(98.18 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(114.55 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(130.91 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(147.27 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(163.64 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(180.0 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(196.36 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(212.73 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(229.09 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(245.45 50 50)"><rect x="46.9" y="7" width="6.2" height="23" rx="1.2" fill="#C8551F"/><rect x="46.9" y="10" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(261.82 50 50)"><rect x="46.9" y="1" width="6.2" height="29" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="4" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(278.18 50 50)"><rect x="46.9" y="5" width="6.2" height="25" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="8" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(294.55 50 50)"><rect x="46.9" y="8" width="6.2" height="22" rx="1.2" fill="#E9D2B2"/><rect x="46.9" y="11" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(310.91 50 50)"><rect x="46.9" y="2" width="6.2" height="28" rx="1.2" fill="#C8551F"/><rect x="46.9" y="5" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(327.27 50 50)"><rect x="46.9" y="6" width="6.2" height="24" rx="1.2" fill="#FFB55C"/><rect x="46.9" y="9" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><g transform="rotate(343.64 50 50)"><rect x="46.9" y="3" width="6.2" height="27" rx="1.2" fill="#F07A1A"/><rect x="46.9" y="6" width="6.2" height="1.3" fill="#2E1A10" fill-opacity=".28"/></g><circle cx="50" cy="50" r="19" fill="#2E1A10"/><circle cx="50" cy="50" r="16" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="13" fill="none" stroke="#FFF3E6" stroke-opacity=".14" stroke-width=".6"/><circle cx="50" cy="50" r="7.5" fill="#F07A1A"/><circle cx="50" cy="50" r="2.2" fill="#FFF3E6"/></svg><b>Rent<span>A</span>Read</b></a><a href="https://instagram.com/rentaread.ua" target="_blank" rel="noopener">Instagram @rentaread.ua</a><a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a><a href="tel:+380979970664">+380 97 997 06 64</a><span>Ужгород · доставка по Україні</span><a href="#privacy">Конфіденційність</a><a href="#" class="ck-open" hidden>Cookie</a><a href="#zamovlennia" id="admLink" hidden>Мої замовлення</a></div></footer>
 <div class="feed" id="feed" role="status"></div>
 <div class="ck" id="ck" role="dialog" aria-label="Згода на cookie" hidden><p>Ми хочемо рахувати відвідування через Google Analytics, щоб робити сайт кращим. Для цього потрібні cookie. <a href="#privacy">Докладніше</a></p><div class="ck-b"><button type="button" class="btn ghost" data-ck="0">Лише необхідні</button><button type="button" class="btn main" data-ck="1">Дозволити</button></div></div>
 
@@ -1048,16 +1051,17 @@ body.lock .toast{bottom:92px}
         <div class="way" id="wayNote" aria-live="polite"></div>
         <div class="fields">
           <div class="field wide" id="fName"><label for="name">Ім’я</label><input id="name" autocomplete="given-name" placeholder="Як до тебе звертатись"><div class="msg">Напиши ім’я</div></div>
-          <div class="field wide" id="fContact"><label for="ctSel">Як з тобою зв’язатися</label><select id="ctSel"><option value="ig" selected>Instagram</option><option value="mail">Електронна пошта</option><option value="tel">Телефон</option></select><input id="contact" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Твій нік в Instagram" placeholder="@nickname"><input id="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-label="Твоя електронна пошта" placeholder="name@gmail.com" hidden><input id="phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="Твій номер телефону" placeholder="0XX XXX XX XX" hidden><div class="msg" id="ctMsg">Вкажи нік, ми напишемо тобі в Direct</div><p class="hint" id="ctHint">Обери електронну пошту, якщо хочеш автоматично отримувати листи про стан замовлення.</p></div>
+          <div class="field wide" id="fMail"><label for="gmail">Електронна пошта</label><input id="gmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" aria-describedby="mailHint" placeholder="name@gmail.com"><div class="msg">Вкажи адресу у форматі name@gmail.com</div><p class="hint" id="mailHint">Сюди прийдуть підтвердження, реквізити й нагадування.</p></div>
+          <div class="field wide" id="fPhone"><label for="phone">Телефон</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" aria-describedby="telHint" placeholder="0XX XXX XX XX"><div class="msg">Вкажи номер у форматі 0XX XXX XX XX або +380 XX XXX XX XX</div><p class="hint" id="telHint"></p></div>
+          <div class="field wide" id="fIg"><label for="contact">Нік в Instagram (необов’язково)</label><input id="contact" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" placeholder="@nickname"><div class="msg">Перевір нік або залиш поле порожнім</div></div>
           <div class="field wide" id="fPost" hidden><div class="carrier" role="radiogroup" aria-label="Служба доставки"><label><input type="radio" name="car" value="Нова пошта" checked> Нова пошта</label><label><input type="radio" name="car" value="Укрпошта"> Укрпошта</label></div><label for="np">Місто та відділення</label><input id="np" placeholder="Львів, відділення 12"><div class="msg">Вкажи місто й відділення</div></div>
-          <div class="field wide" id="fNpPhone" hidden><label for="npPhone">Телефон отримувача (потрібен пошті для посилки)</label><input id="npPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"><div class="msg">Вкажи номер у форматі 0XX XXX XX XX або +380 XX XXX XX XX</div></div>
         </div>
       </div>
       <div class="block" id="sumBlock">
         <h4>Підсумок</h4>
         <div class="sum" id="sum"></div>
       </div>
-      <p class="send-note">Ми зв’яжемося з тобою <span id="ctWhere">в Instagram</span> протягом дня, щоб підтвердити дати. Оплата після підтвердження. Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
+      <p class="send-note">Ми напишемо тобі на пошту протягом дня, щоб підтвердити дати. <span data-paynote>Оплата після підтвердження.</span> Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
       <div class="send" id="sendBar">
         <button class="btn ghost" id="bagBtn" type="button" hidden>У торбинку</button>
         <button class="btn main" id="sendBtn" type="button">Замовити</button>
@@ -1067,7 +1071,7 @@ body.lock .toast{bottom:92px}
       <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
       <svg class="ic-fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
       <h3 id="doneH">Замовлення прийнято</h3>
-      <p class="lead" id="doneP">Ми напишемо тобі в Instagram протягом дня, щоб підтвердити дати й передачу.</p>
+      <p class="lead" id="doneP">Ми напишемо тобі на пошту протягом дня, щоб підтвердити дати й передачу.</p>
       <pre id="doneText"></pre>
       <a class="btn ghost" href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Є питання? Напиши в Direct</a>
       <button class="btn main retry" type="button" id="retryBtn">Спробувати ще раз</button>
@@ -1086,7 +1090,7 @@ body.lock .toast{bottom:92px}
     <div id="cartRest">
       <div id="cartForm"></div>
       <div class="block"><h4>Підсумок</h4><div class="sum" id="cartSum"></div></div>
-      <p class="send-note">Ми зв’яжемося з тобою протягом дня, щоб підтвердити дати. Оплата після підтвердження. Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
+      <p class="send-note">Ми зв’яжемося з тобою протягом дня, щоб підтвердити дати. <span data-paynote>Оплата після підтвердження.</span> Дані використовуємо лише для замовлення: <a href="#privacy" class="privlink">як ми їх бережемо</a>.</p>
       <div class="send"><button class="btn main" id="cartSend" type="button">Замовити</button></div>
     </div>
     <button class="btn main" id="cartMore" type="button" hidden>До каталогу</button>
@@ -1667,13 +1671,13 @@ function drawCart() {
   $('#dlRadio').hidden = !own.length; $('#fPost').hidden = !post(); drawWay();
   const ps = gs.filter(g => g.owner);
   $('#meetOnly').hidden = !ps.length;
-  if (ps.length) $('#meetOnly').innerHTML = `<b>${own.length ? 'Книги інших власників: лише з рук у руки' : 'З рук у руки'}</b><p>${ps.map(g => `«${esc(g.items[0].b.title)}», місто ${esc(g.city)}`).join('; ')}. Контакт власника надішлемо, щойно отримаємо оплату.</p>`;
-  drawContact();
+  if (ps.length) $('#meetOnly').innerHTML = `<b>${own.length ? 'Книги інших власників: лише з рук у руки' : 'З рук у руки'}</b><p>${ps.map(g => `«${esc(g.items[0].b.title)}», місто ${esc(g.city)}`).join('; ')}. Коли підтвердимо замовлення, надішлемо вам контакти одне одного, і ви домовитеся про зустріч. Оплата потім, на картку RentARead.</p>`;
+  drawContact(); drawPay(own.length && !post(), ps.length || post(), !own.length);
   const t = gs.map(sum).reduce((a, x) => ({ rent: a.rent + x.rent, dep: a.dep + x.dep }), { rent: 0, dep: 0 });
   $('#cartSum').innerHTML = (k > 1 ? gs.map((g, i) => { const x = sum(g); return `<div><span>Замовлення ${i + 1}, ${spanText(g.from, g.days)}</span><b>${x.rent + x.dep} грн</b></div>`; }).join('') : '')
     + `<div><span>Оренда</span><b>${t.rent} грн</b></div><div><span>Застава (повертається)</span><b>${t.dep} грн</b></div>
     ${own.length ? `<div><span>${post() ? 'Доставка' : 'Передача в Ужгороді'}</span><b>${post() ? (own.length > 1 ? `${own.length} ${own.length > 4 ? 'посилок' : 'посилки'} за тарифом пошти` : 'за тарифом пошти') : '0 грн'}</b></div>` : ''}
-    <div class="tot"><span>До оплати</span><span>${t.rent + t.dep} грн</span></div>
+    <div class="tot"><span>До оплати${own.length && !ps.length && !post() ? ' на зустрічі' : ''}</span><span>${t.rent + t.dep} грн</span></div>
     <p class="loss">Якщо книгу втрачено, компенсація дорівнює її ціні. <a href="#faq-loss">Правила</a></p>`;
   if (!sending) $('#cartSend').textContent = k > 1 ? `Оформити ${k} ${ordersWord(k)}` : 'Замовити';
 }
@@ -1724,7 +1728,7 @@ $('#cartSend').addEventListener('click', async () => {
   let fail = '';
   for (const g of gs) {
     const items = g.items.map(({ b }) => ({ book: `«${b.title}», ${b.author}`, bookId: b.id, bookKey: b.key, owner: b.owner || '', city: cityOf(b), rent: rentOf(b, g.days), deposit: depositOf(b) }));
-    const order = { from: ds(g.from), to: ds(add(g.from, g.days - 1)), days: g.days, dates: spanText(g.from, g.days), delivery: g.owner ? 'Зустріч, місто: ' + g.city : delivery, name: who.name, instagram: who.contact, phone: who.phone,
+    const order = { from: ds(g.from), to: ds(add(g.from, g.days - 1)), days: g.days, dates: spanText(g.from, g.days), delivery: g.owner ? 'Зустріч, місто: ' + g.city : delivery, name: who.name, instagram: who.mail, nick: who.nick, phone: who.phone,
       ...(items.length > 1 ? { items, book: items.map(x => x.book).join('; '), rent: items.reduce((t, x) => t + x.rent, 0), deposit: items.reduce((t, x) => t + x.deposit, 0) } : items[0]) };
     // той самий вміст, той самий ключ: повтор після збою не створить дубль
     const sig = items.map(x => x.bookKey).sort().join(',') + '|' + order.from + '|' + order.to;
@@ -1737,7 +1741,7 @@ $('#cartSend').addEventListener('click', async () => {
     if (err === 'early') tooEarly(j.first, wayOf(bad.b));
     if (err === 'price' || err === 'gone' || err === 'no_price') await loadCatalog();
     fail = err === 'early' ? 'На ці дати книгу вже не встигнемо передати. Обери пізніші.' : err === 'busy' ? `Дати для ${t} щойно зайняли. Обери інші або прибери книгу.` : err === 'price' ? 'Ціна оновилася. Перевір підсумок і надішли ще раз.' : err === 'gone' || err === 'no_price' ? `${t} зараз не можна замовити. Прибери її та надішли решту.`
-      : err === 'too_many' ? 'Забагато замовлень поспіль. Спробуй за 10 хвилин.' : `Не вдалося надіслати. Спробуй ще раз, дубля не буде. Якщо знову не вийде, напиши нам у ${WRITE}.`;
+      : err === 'missing_contact' ? 'Перевір пошту й телефон і надішли ще раз.' : err === 'too_many' ? 'Забагато замовлень поспіль. Спробуй за 10 хвилин.' : `Не вдалося надіслати. Спробуй ще раз, дубля не буде. Якщо знову не вийде, напиши нам у ${WRITE}.`;
     break;
   }
   sending = false; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy'); drawGrid();
@@ -1747,7 +1751,7 @@ $('#cartSend').addEventListener('click', async () => {
   if (fail) $('#cartTop').innerHTML = `${done.length ? `<div class="alert okk">Уже прийнято:${got}</div>` : ''}<div class="alert" role="alert">${done.length ? 'Решту не надіслано. ' : ''}${fail}</div>`;
   else {
     $('#cartH').textContent = done.length > 1 ? `Прийнято ${done.length} ${ordersWord(done.length)}` : 'Замовлення прийнято';
-    $('#cartLead').textContent = `Ми зв’яжемося з тобою ${CT[ctKind()].where} (${who.contact || who.phone}) протягом дня, щоб підтвердити дати й передачу.` + (ctKind() === 'mail' ? ' Якщо не бачиш наших листів, перевір «Спам».' : '');
+    $('#cartLead').textContent = `Ми напишемо на ${who.mail} протягом дня, щоб підтвердити дати й передачу. Якщо не бачиш наших листів, перевір «Спам».`;
     $('#cartTop').innerHTML = `<div class="grp">${got}</div>`;
   }
   cartBox.scrollTop = 0; cartBox.focus({ preventScroll:true });
@@ -1981,19 +1985,25 @@ $('#quick').addEventListener('click', e => {
 
 // книга іншого власника передається лише з рук у руки, пошта тільки для книг RentARead
 const post = () => (cartOn() ? cartGroups().some(g => !g.owner) : !(cur && cur.owner)) && $('#dlPost').checked;
+// коли платити: за нашу книгу на зустрічі, в інших випадках після підтвердження
+function drawPay(meet, later, own) {
+  const x = meet && later ? 'Книги RentARead оплатиш на зустрічі, а книги інших власників, коли домовишся з ними про зустріч.' : meet ? 'Оплатиш на зустрічі, готівкою або на картку.' : own ? 'Оплата, коли домовишся з власником про зустріч.' : 'Оплата після підтвердження.';
+  document.querySelectorAll('[data-paynote]').forEach(e => { e.textContent = x; });
+}
 function drawSum() {
+  drawPay(!cur.owner && !post(), !!cur.owner || post(), !!cur.owner);
   drawBagBtn(); drawWay();
   const r = rentOf(cur, period), dep = depositOf(cur);
   $('#fPost').hidden = !post();
   $('#dlRadio').hidden = !!cur.owner; $('#meetOnly').hidden = !cur.owner;
-  if (cur.owner) $('#meetOnly').innerHTML = `<b>З рук у руки, місто ${esc(cityOf(cur))}: 0 грн</b><p>Власник: ${esc(cur.owner)}. Контакт для зустрічі надішлемо, щойно отримаємо оплату.</p><ul><li>Заставу зберігає RentARead, а не власник.</li><li>На зустрічі стан книги фотографують, без цього її не передають.</li><li>Повертаєш книгу в такому самому стані, власник це підтверджує, і ми повертаємо всю заставу.</li></ul>`;
+  if (cur.owner) $('#meetOnly').innerHTML = `<b>З рук у руки, місто ${esc(cityOf(cur))}: 0 грн</b><p>Власник: ${esc(cur.owner)}. Коли підтвердимо замовлення, надішлемо вам контакти одне одного, і ви домовитеся про зустріч. Оплата потім, на картку RentARead.</p><ul><li>Заставу зберігає RentARead, а не власник.</li><li>На зустрічі стан книги фотографують, без цього її не передають.</li><li>Повертаєш книгу в такому самому стані, власник це підтверджує, і ми повертаємо всю заставу.</li></ul>`;
   drawContact();
   $('#sum').innerHTML = start ? `
     <div><span>Дати</span><b>${nice(start)} – ${nice(add(start, period - 1))}</b></div>
     <div><span>Оренда, ${period} ${dayWord(period)}</span><b>${r} грн</b></div>
     <div><span>Застава${cur.owner ? ' у RentARead' : ''} (повертається)</span><b>${dep} грн</b></div>
     <div><span>${post() ? 'Доставка' : 'Передача'}</span><b>${post() ? 'за тарифом пошти' : '0 грн'}</b></div>
-    <div class="tot"><span>До оплати</span><span>${r + dep} грн</span></div>
+    <div class="tot"><span>До оплати${!cur.owner && !post() ? ' на зустрічі' : ''}</span><span>${r + dep} грн</span></div>
     <p class="loss">Якщо книгу втрачено, компенсація дорівнює її ціні, ${cur.bookPrice} грн${cur.bookPrice > dep ? `: застава й ще ${cur.bookPrice - dep} грн` : ''}. <a href="#faq-loss">Правила</a></p>
     ${cur.bookPrice > r ? `<div><span>Економія проти купівлі</span><b style="color:var(--ok)">${cur.bookPrice - r} грн</b></div>` : '<p class="loss">Оренда на такий термін коштує не менше, ніж нова книга.</p>'}`
     : `<div class="alert">Обери дату початку в календарі</div>`;
@@ -2042,69 +2052,58 @@ function igNick(v) {
   return String(v).trim().replace(/^https?:\/\//i, '').replace(/^(www\.|m\.)?(instagram\.com|instagr\.am)\//i, '')
     .replace(/[?#].*$/, '').split('/')[0].replace(/^@+/, '').trim();
 }
-// один контакт на вибір читача: ig, mail або tel. Для пошти телефон отримувача потрібен завжди
-function ctKind() { return $('#ctSel').value; }
-const CT = {
-  ig: { inp: '#contact', msg: 'Вкажи нік, ми напишемо тобі в Direct', where: 'в Instagram' },
-  mail: { inp: '#gmail', msg: 'Вкажи адресу у форматі name@gmail.com', where: 'листом' },
-  tel: { inp: '#phone', msg: 'Вкажи номер у форматі 0XX XXX XX XX або +380 XX XXX XX XX', where: 'за телефоном' },
-};
+// пошта й телефон обовʼязкові, нік за бажанням. Під телефоном пояснюємо, навіщо він саме в цьому замовленні
 const mailOk = v => v.length <= 100 && /^[\w.+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v);
-const needNpPhone = () => post() && ctKind() !== 'tel';
+const nickOk = v => !v || /^[\w.]{1,30}$/.test(igNick(v));
 function drawContact() {
-  const k = ctKind();
-  Object.keys(CT).forEach(x => { $(CT[x].inp).hidden = x !== k; });
-  $('#ctMsg').textContent = CT[k].msg; $('#ctWhere').textContent = CT[k].where; $('#ctHint').hidden = k === 'mail';
-  $('#fNpPhone').hidden = !needNpPhone();
+  const lend = cartOn() ? cartGroups().some(g => g.owner) : !!(cur && cur.owner);
+  $('#telHint').textContent = [lend && 'Після підтвердження твої контакти отримає власник книги, щоб домовитися про зустріч.', post() && 'Цей номер вкажемо на посилці.'].filter(Boolean).join(' ') || 'На випадок, якщо треба буде швидко домовитися про зустріч.';
 }
-$('#ctSel').addEventListener('change', () => { $('#fContact').classList.remove('err'); drawContact(); });
-drawContact();
 function check() {
   let ok = true;
-  const req = [['#fName', '#name'], ['#fContact', CT[ctKind()].inp]];
+  const req = [['#fName', '#name'], ['#fMail', '#gmail'], ['#fPhone', '#phone'], ['#fIg', '#contact']];
   if (post()) req.push(['#fPost', '#np']);
-  if (needNpPhone()) req.push(['#fNpPhone', '#npPhone']);
   req.forEach(([f, i]) => {
     const v = $(i).value.trim();
-    const bad = i === '#phone' || i === '#npPhone' ? !phoneOk(v) : i === '#contact' ? !/^[\w.]{1,30}$/.test(igNick(v)) : i === '#gmail' ? !mailOk(v) : !v;
+    const bad = i === '#phone' ? !phoneOk(v) : i === '#contact' ? !nickOk(v) : i === '#gmail' ? !mailOk(v) : !v;
     $(f).classList.toggle('err', bad); if (bad) ok = false;
   });
   return ok;
 }
-['#name', '#contact', '#gmail', '#phone', '#np', '#npPhone'].forEach(i => $(i).addEventListener('input', () => $(i).closest('.field').classList.remove('err')));
+['#name', '#contact', '#gmail', '#phone', '#np'].forEach(i => $(i).addEventListener('input', () => $(i).closest('.field').classList.remove('err')));
 
 let tt;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3200); }
 let sending = false, orderKey = null, sentSum = '';
 $('#sendBtn').addEventListener('click', () => sendOrder($('#sendBtn')));
-// «@нік» і «name@gmail.com» ідуть в одну колонку таблиці, телефон у свою; чого не вказали, те порожнє
+// пошта йде в поле instagram: стара й нова версії скрипта беруть адресу для листів саме звідти
 function reader() {
-  const kind = ctKind(), val = $(CT[kind].inp).value.trim();
-  return { name: $('#name').value.trim(), contact: kind === 'ig' ? '@' + igNick(val) : kind === 'mail' ? val : '', phone: kind === 'tel' ? val : post() ? $('#npPhone').value.trim() : '' };
+  const nick = igNick($('#contact').value);
+  return { name: $('#name').value.trim(), mail: $('#gmail').value.trim(), phone: $('#phone').value.trim(), nick: nick && '@' + nick };
 }
 const postText = () => document.querySelector('input[name=car]:checked').value + ': ' + $('#np').value.trim();
 async function sendOrder(btn) {
   if (sending) return;
   if (!hasPrice(cur)) { toast('Ціну цієї книги ще уточнюємо, замовити поки не можна'); return; }
   if (!start) { toast('Спершу обери дату в календарі'); $('#cal').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
-  if (!check()) { const bad = sheet.querySelector('.field.err input:not([type=radio]):not([hidden])'); bad.focus({ preventScroll:true }); bad.scrollIntoView({ block:'center' }); toast(sheet.querySelector('#fName.err, #fContact.err') ? 'Заповни ім’я та один контакт, щоб ми могли з тобою зв’язатися' : 'Для пошти вкажи місто, відділення й телефон отримувача'); return; }
+  if (!check()) { const bad = sheet.querySelector('.field.err input:not([type=radio]):not([hidden])'); bad.focus({ preventScroll:true }); bad.scrollIntoView({ block:'center' }); toast('Заповни позначені поля'); return; }
   const r = rentOf(cur, period), dep = depositOf(cur);
-  const kind = ctKind(), { contact, phone } = reader();
+  const who = reader();
   const order = {
     book: `«${cur.title}», ${cur.author}`, bookId: cur.id, bookKey: cur.key || '', owner: cur.owner || '', city: cityOf(cur),
     from: ds(start), to: ds(add(start, period - 1)), days: period,
     dates: `${nice(start)} – ${nice(add(start, period - 1))}`,
     rent: r, deposit: dep,
     delivery: post() ? postText() : cur.owner ? 'Зустріч, місто: ' + cityOf(cur) : 'Зустріч в Ужгороді',
-    name: $('#name').value.trim(), instagram: contact, phone,
+    name: who.name, instagram: who.mail, nick: who.nick, phone: who.phone,
   };
   // один ключ на книгу й дати: якщо відповідь загубилась, повторна відправка (навіть з виправленим телефоном) не створить дубль
   const sig = [cur.key || cur.title, order.from, order.to].join('|');
   if (!orderKey || orderKey.sig !== sig) orderKey = { sig, key: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) };
   order.key = orderKey.key; sentSum = r + '|' + dep;
-  const text = `📖 ${order.book}\n📅 ${order.dates} (${period} ${dayWord(period)})\n💰 Оренда ${r} грн + застава ${dep} грн\n🚚 ${order.delivery}\n👤 ${[order.name, contact, phone].filter(Boolean).join(', ')}`;
+  const text = `📖 ${order.book}\n📅 ${order.dates} (${period} ${dayWord(period)})\n💰 Оренда ${r} грн + застава ${dep} грн\n🚚 ${order.delivery}\n👤 ${[who.name, who.mail, who.phone, who.nick].filter(Boolean).join(', ')}`;
   const label = btn.textContent; sending = true; btn.textContent = 'Надсилаємо…'; btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-busy', 'true');
-  let ok = false, early = null, taken = null, gone = false, repriced = false; const book = cur;
+  let ok = false, badWho = false, early = null, taken = null, gone = false, repriced = false; const book = cur;
   if (ORDER_URL) {
     // Чекаємо справжньої відповіді скрипта: «ok» або {"ok":true}. Помилка чи збій = не прийнято.
     try {
@@ -2115,6 +2114,7 @@ async function sendOrder(btn) {
       let j = null; try { j = JSON.parse(t); } catch {}
       ok = res.ok && (t === 'ok' || !!(j && j.ok));
       if (j && j.error === 'price') repriced = true;
+      if (j && j.error === 'missing_contact') badWho = true;
       if (j && j.error === 'early') early = j.first || '-';
       if (j && j.error === 'busy') taken = j.bookings || [];
       if (j && (j.error === 'gone' || j.error === 'no_price')) gone = j.error;
@@ -2127,6 +2127,7 @@ async function sendOrder(btn) {
   // поки чекали відповіді, міг довантажитися каталог: далі працюємо зі свіжою копією книги
   { const nb = liveBook(cur); if (nb && nb !== cur) setCur(nb); }
   if (taken) { datesTaken(book, taken); return; }
+  if (badWho && sheet.classList.contains('on')) { $('#done').classList.remove('on', 'fail'); $('#bkFlow').hidden = false; syncSheet(); $('#fMail').scrollIntoView({ block:'center' }); toast('Перевір пошту й телефон і надішли ще раз'); return; }
   if (early) {
     tooEarly(early, wayOf(book)); if (!sheet.classList.contains('on')) { toast('На ці дати книгу вже не встигнемо передати, замовлення не створено'); return; }
     if (cur !== book && liveBook(book) !== cur) return;
@@ -2139,7 +2140,7 @@ async function sendOrder(btn) {
   $('#done').classList.toggle('fail', !ok);
   if (ok) {
     $('#doneH').textContent = 'Замовлення прийнято';
-    $('#doneP').textContent = (order.code ? `Код замовлення: ${order.code}. ` : '') + `Ми зв’яжемося з тобою ${CT[kind].where} (${contact || phone}) протягом дня, щоб підтвердити дати й передачу.` + (kind === 'mail' ? ' Листи про стан замовлення приходитимуть сюди ж. Якщо не бачиш їх, перевір «Спам».' : '');
+    $('#doneP').textContent = (order.code ? `Код замовлення: ${order.code}. ` : '') + `Ми напишемо на ${who.mail} протягом дня, щоб підтвердити дати й передачу. Листи про стан замовлення приходитимуть сюди ж. Якщо не бачиш їх, перевір «Спам».`;
   } else {
     navigator.clipboard?.writeText('Привіт! Хочу забронювати:\n' + text).catch(() => {});
     $('#doneH').textContent = ORDER_URL ? 'Не вдалося надіслати' : 'Демо: замовлення ще не надсилається';
@@ -2448,13 +2449,13 @@ $('#stLogo .logo').addEventListener('click', e => { e.preventDefault(); closeSta
 const shots = (t, at, list) => list && list.length ? `<div class="block"><h4>${t}</h4>${at ? `<p class="sub">Зроблено ${esc(at)}</p>` : ''}<div class="st-shots">${list.map((u, i) => /^data:image\/jpeg;base64,/.test(u) ? `<a href="${esc(u)}" data-shot aria-label="Відкрити фото ${i + 1}"><img src="${esc(u)}" alt="${t}, фото ${i + 1}"></a>` : '').join('')}</div></div>` : '';
 let stanRun = 0;
 function openStan() {
-  const act = location.hash.match(/^#diia\?(a=.+)$/), rv = location.hash.match(/^#vidhuky?-(\d{7})-([\w-]+)$/), m = rv || location.hash.match(/^#stan-(\d{7})-(before|after|view)-([\w-]+)$/); if (!m && !act) return false;
+  const act = location.hash.match(/^#diia\?(a=.+)$/), rv = location.hash.match(/^#vidhuky?-(\d{7})-([\w-]+)$/), ad = location.hash.match(/^#zamovlennia(?:-([0-9a-f]{64}))?$/), m = ad || rv || location.hash.match(/^#stan-(\d{7})-(before|after|view|meetr|meeto)-([\w-]+)$/); if (!m && !act) return false;
   if (sheet.classList.contains('on')) hideSheet();
   hideCart();
   if (!stan.classList.contains('on')) stanBack = document.activeElement;
   setTimeout(() => stan.focus({ preventScroll:true }), 50);
   stan.classList.add('on'); document.body.classList.add('lock'); setInert(); stan.scrollTop = 0;
-  if (act) loadAct(act[1]); else if (rv) /^#vidhuky/.test(location.hash) ? reviewMany({ c: m[1], t: m[2] }) : reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
+  if (ad || (act && /^a=active(&|$)/.test(act[1]))) loadOrders(ad && ad[1]); else if (act) loadAct(act[1]); else if (rv) /^#vidhuky/.test(location.hash) ? reviewMany({ c: m[1], t: m[2] }) : reviewForm({ c: m[1], t: m[2] }); else loadStan({ c: m[1], k: m[2], t: m[3] });
   return true;
 }
 /* ---------- відгук після оренди: #vidhuk-код-підпис. На сайт потрапляє лише після перевірки ---------- */
@@ -2504,6 +2505,70 @@ async function askScript(q, again = true) {
   if (!again) return null;
   await new Promise(r => setTimeout(r, 1200)); return askScript(q, false);
 }
+/* ---------- замовлення для RentARead: #zamovlennia ----------
+   Тут лише вигляд. Список віддає скрипт і тільки після входу за посиланням, яке приходить на пошту RentARead. */
+const ADM_KEY = 'rr_adm'; let admTok = ''; try { admTok = localStorage.getItem(ADM_KEY) || ''; } catch (e) {}
+const admKeep = t => { admTok = t; try { t ? localStorage.setItem(ADM_KEY, t) : localStorage.removeItem(ADM_KEY); } catch (e) {} $('#admLink').hidden = !t; };
+$('#admLink').hidden = !admTok;
+const adm = data => send({ action:'adm', tok: admTok, ...data });
+function admLogin(note = '') {
+  $('#stBody').innerHTML = `<h2 id="stH">Замовлення</h2><p class="lead">Ця сторінка лише для RentARead. Посилання для входу прийде на пошту проєкту.</p><div class="block">${note ? `<div class="alert" style="margin-bottom:12px">${note}</div>` : ''}<button class="btn main" type="button" id="admMail">Надіслати посилання</button><div id="admMsg" role="status"></div></div>`;
+  $('#admMail').onclick = async e => {
+    const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'Надсилаємо…'; const j = await adm({ op:'mail' }); if (!b.isConnected) return;
+    b.disabled = false; b.textContent = 'Надіслати ще раз';
+    $('#admMsg').innerHTML = `<div class="alert${j.ok ? ' okk' : ''}" style="margin-top:12px">${j.ok ? 'Лист уже в пошті. Відкрий посилання з нього на цьому самому пристрої.' : j.error === 'too_many' ? 'Забагато спроб. Спробуй за кілька годин або відкрий таблицю.' : 'Не вдалося надіслати. Спробуй ще раз.'}</div>`;
+  };
+}
+async function loadOrders(code) {
+  const run = ++stanRun, body = $('#stBody'), wait = t => { body.innerHTML = `<h2 id="stH">${t}</h2><p class="lead">Це може тривати кілька секунд.</p>`; };
+  if (location.hash !== '#zamovlennia') hist('replaceState', null, '', '#zamovlennia');
+  if (code) { wait('Входимо…'); const j = await adm({ op:'login', code }); if (run !== stanRun) return; if (j.ok) admKeep(j.tok); else if (!admTok) { admLogin(j.error === 'old_link' ? 'Це посилання вже використано або застаріло. Надішли собі нове.' : 'Немає відповіді. Відкрий посилання ще раз.'); return; } }
+  if (!admTok) { admLogin(); return; }
+  wait('Відкриваємо замовлення…');
+  let tab = 'list', busy = false; const data = {}; // замовлення живуть лише на відкритій сторінці, у браузері їх не лишаємо
+  const order = ['нове', 'час повертати', 'повернути заставу', 'є зауваження'], rank = o => { const i = order.indexOf(o.status); return i < 0 ? 9 : i; };
+  const load = async () => {
+    const t = tab, j = await adm({ op: t }); if (run !== stanRun) return false;
+    if (j.error === 'login') { admKeep(''); admLogin('Час входу минув. Надішли собі нове посилання.'); return false; }
+    if (!j.ok) return null;
+    data[t] = t === 'list' ? j.list.sort((a, b) => rank(a) - rank(b) || (a.from < b.from ? -1 : a.from > b.from ? 1 : 0)) : j.list; return true;
+  };
+  const fail = () => { body.innerHTML = '<h2 id="stH">Немає відповіді</h2><p class="lead">Перевір інтернет і спробуй ще раз.</p><button class="btn main" type="button" id="stAgain">Спробувати ще раз</button>'; $('#stAgain').onclick = () => loadOrders(); };
+  const who = o => [o.phone && `<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}">${esc(o.phone)}</a>`, o.ig && `<a href="https://instagram.com/${encodeURIComponent(o.ig)}" target="_blank" rel="noopener">@${esc(o.ig)}</a>`, o.mail && `<a href="mailto:${esc(o.mail)}">${esc(o.mail)}</a>`].filter(Boolean).join(', ');
+  const btns = o => o.buttons.map((b, i) => b.url ? `<a class="btn ghost" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.text)}</a>` : `<button class="btn ${/Скасувати/.test(b.text) || i ? 'ghost' : 'main'}" type="button" data-s="${b.s}">${esc(b.text)}</button>`).join('');
+  const card = o => `<article class="block ord" data-id="${esc(o.id)}"><div class="ord-h"><span class="pill">${esc(o.icon)} ${esc(o.status)}</span><small>Код ${esc(o.id)}</small></div><h3>${o.books.map(esc).join('<br>')}</h3><p><b>${esc(o.dates)}</b>${o.days ? `, ${esc(o.days)} ${dayWord(+o.days)}` : ''}</p><p>${esc(o.name)}${who(o) ? ': ' + who(o) : ''}</p><ul>${o.lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="ord-b">${btns(o)}</div><div class="ord-m" role="status"></div></article>`;
+  const show = () => {
+    const q = flat($('#ordQ')?.value || ''), all = data[tab] || [], list = all.filter(o => !q || flat([o.id, o.status, o.name, o.phone, o.ig, o.mail, ...o.books, ...o.lines].join(' ')).includes(q));
+    $('#ordList').innerHTML = !data[tab] ? '<p class="lead">Завантажуємо…</p>' : list.length ? list.map(card).join('') : `<p class="lead">${q ? 'Нічого не знайшли.' : tab === 'list' ? 'Активних замовлень немає.' : 'В архіві порожньо.'}</p>`;
+    body.querySelectorAll('[data-tab]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); }); $('#ordN').textContent = data.list ? data.list.length : '';
+  };
+  const first = await load(); if (first === false) return; if (first === null) { fail(); return; }
+  body.innerHTML = `<h2 id="stH">Замовлення</h2><div class="ord-t"><button class="chip" type="button" data-tab="list">Активні <em id="ordN"></em></button><button class="chip" type="button" data-tab="archive">Архів</button><button class="chip" type="button" id="ordR">Оновити</button></div>
+    <div class="field"><input id="ordQ" type="search" aria-label="Пошук замовлень" placeholder="Код, ім’я, телефон або книга"></div><div id="ordList" class="ord-l"></div><p class="hint">Бачиш лише ти. На чужому пристрої після роботи <button type="button" class="ord-x" id="ordX">вийди</button>, або <button type="button" class="ord-x" id="ordXX">вийди на всіх пристроях</button>.</p>`;
+  show(); $('#ordQ').addEventListener('input', show);
+  const again = async () => { if (busy) return; busy = true; const r = $('#ordR'); r.textContent = 'Оновлюємо…'; const ok = await load(); busy = false; if (ok === false || run !== stanRun) return; r.textContent = 'Оновити'; if (ok) show(); else toast('Немає відповіді, спробуй ще раз'); };
+  $('#ordR').onclick = again;
+  $('#ordX').onclick = () => { stanRun++; admKeep(''); admLogin(); };
+  $('#ordXX').onclick = async () => { if (busy) return; busy = true; const j = await adm({ op:'out' }); busy = false; if (run !== stanRun) return; if (j.ok || j.error === 'login') { stanRun++; admKeep(''); admLogin('Вихід виконано на всіх пристроях.'); } else toast('Не вдалося, спробуй ще раз'); };
+  body.querySelectorAll('[data-tab]').forEach(b => { b.onclick = async () => { if (busy || tab === b.dataset.tab) return; tab = b.dataset.tab; show(); if (!data[tab]) await again(); }; });
+  $('#ordList').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b || busy) return; const box = b.closest('.ord'), o = data[tab].find(x => x.id === box.dataset.id), B = box.querySelector('.ord-b'), M = box.querySelector('.ord-m');
+    if (b.dataset.copy !== undefined) { navigator.clipboard?.writeText(box.querySelector('pre').textContent).then(() => toast('Скопійовано')).catch(() => toast('Виділи текст і скопіюй вручну')); return; }
+    if (b.dataset.no !== undefined) { B.innerHTML = btns(o); return; }
+    if (b.dataset.s !== undefined) { M.innerHTML = ''; B.innerHTML = `<p>${esc(b.textContent)}: точно?</p><button class="btn main" type="button" data-yes="${b.dataset.s}">Так</button><button class="btn ghost" type="button" data-no>Ні</button>`; B.querySelector('[data-yes]').focus(); return; }
+    if (b.dataset.yes === undefined) return;
+    busy = true; b.textContent = 'Зберігаємо…'; b.setAttribute('aria-busy', 'true'); const no = B.querySelector('[data-no]'); no.hidden = true;
+    const j = await sendOnce({ action:'adm', tok: admTok, op:'set', id: o.id, s: +b.dataset.yes }); busy = false; if (run !== stanRun) return;
+    if (j.error === 'login') { stanRun++; admKeep(''); admLogin('Час входу минув. Надішли собі нове посилання.'); return; }
+    if (!j.ok) { if (j.error === 'blocked') { B.innerHTML = btns(o); M.innerHTML = `<div class="alert">${esc(j.why)}</div>`; } else { toast(j.error === 'changed' ? 'Це замовлення вже змінилося, оновлюємо список' : 'Відповіді немає, перевіряємо, чи збереглося'); await again(); } return; }
+    if (j.order) data.list[data.list.indexOf(o)] = j.order; else { data.list = data.list.filter(x => x !== o); delete data.archive; }
+    show();
+    const text = (j.hint ? `<div class="alert" style="display:block"><b>${esc(j.hint)}</b></div>` : '') + (j.copy ? `<div class="alert okk" style="display:block"><b>${esc(j.why)}</b><pre>${esc(j.copy)}</pre><button class="btn ghost" type="button" data-copy>Скопіювати</button></div>` : '');
+    const nb = j.order && $(`#ordList [data-id="${o.id}"] .ord-m`);
+    if (nb) nb.innerHTML = text; else if (text) $('#ordList').insertAdjacentHTML('afterbegin', `<article class="block ord" data-id="${esc(o.id)}"><div class="ord-b"></div>${text}<div class="ord-m"></div></article>`);
+    if (!text) toast('Збережено');
+  });
+}
 async function loadAct(q) {
   const run = ++stanRun, body = $('#stBody'), go = /&go=1$/.test(q);
   body.innerHTML = `<h2 id="stH">${go ? 'Зберігаємо…' : 'Відкриваємо…'}</h2><p class="lead">Це може тривати кілька секунд.</p>`; stan.scrollTop = 0;
@@ -2516,12 +2581,37 @@ async function loadAct(q) {
   body.innerHTML = `<h2 id="stH">${esc(d.title)}</h2><div class="block act">${d.html}</div>`; stan.focus({ preventScroll:true });
   body.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const v = new URLSearchParams(new FormData(f)); v.delete('go'); loadAct(v + '&go=1'); }));
 }
+// читач і власник домовилися напряму й позначають це тут, кожен за своїм посиланням
+function meetPage(p, d, say) {
+  const reader = p.k === 'meetr', who = reader ? 'власник' : 'читач', Who = reader ? 'Власник' : 'Читач', whom = reader ? 'власником' : 'читачем';
+  const place = d.place ? `<div><span>Коли й де</span><b>${esc(d.place)}</b></div>` : '';
+  const info = `<div class="block"><div class="sum"><div><span>Книга</span><b>${esc(d.book)}</b></div><div><span>Дати оренди</span><b>${esc(d.dates)}</b></div><div><span>Місто</span><b>${esc(d.city)}</b></div>${d.contact ? `<div><span>${Who}</span><b>${esc(d.contact)}</b></div>` : ''}${place}</div></div>`;
+  const next = reader ? 'Ми надішлемо суму й реквізити. Оплати до зустрічі, і власник передасть тобі книгу.' : 'Тепер чекаємо на оплату від читача. Книгу передавай лише після нашого повідомлення, що гроші отримано.';
+  if (d.stage === 'wait') { say('Замовлення ще не підтверджено', 'Напишемо, щойно підтвердимо його.', info); return; }
+  if (d.stage === 'cancel') { say('Замовлення скасовано', 'Домовлятися про зустріч уже не треба.', info); return; }
+  if (d.stage === 'met') { say('Зустріч погоджено', next, info); return; }
+  if (d.stage !== 'agree') { say('Зустріч погоджено', 'Тут більше нічого не треба робити.', info); return; }
+  if (d.mine) say(`Чекаємо, поки підтвердить ${who}`, 'Твою відповідь збережено. Якщо час або місце зміняться, впиши нові.', '');
+  else say(d.his ? 'Підтвердь зустріч' : 'Домовились про зустріч?', d.his ? `${Who} уже позначив, що ви домовилися. Перевір час і місце.` : `Спершу домовся з ${whom} напряму, а потім познач це тут.`, '');
+  $('#stBody').insertAdjacentHTML('beforeend', info + `<form class="block" id="mtForm" novalidate><div class="field" id="mtBox"><label for="mtPlace">Коли й де зустрічаєтеся</label><input id="mtPlace" maxlength="160" autocomplete="off" placeholder="28 грудня о 18:00, кав’ярня на Корзо" value="${esc(d.place || '')}"><div class="msg">Впиши час і місце</div></div>
+    <button class="btn main" type="submit" id="mtSend">${d.mine ? 'Змінити' : 'Домовились'}</button><p class="hint" style="margin:10px 0 0">${reader ? 'Гроші переказуй лише RentARead, а не власнику: інакше ми не зможемо повернути тобі заставу.' : 'Книгу поки не передавай і грошей від читача не бери: оренду й заставу він переказує RentARead.'}</p><div id="mtMsg" role="status"></div></form>`);
+  let wait = false; const I = $('#mtPlace'), run = stanRun; I.addEventListener('input', () => $('#mtBox').classList.remove('err'));
+  $('#mtForm').addEventListener('submit', async e => {
+    e.preventDefault(); if (wait) return; const v = I.value.trim(); if (v.length < 3) { $('#mtBox').classList.add('err'); I.focus(); return; }
+    const btn = $('#mtSend'), label = btn.textContent; wait = true; btn.textContent = 'Зберігаємо…'; btn.setAttribute('aria-busy', 'true');
+    const j = await send({ action:'meet', ...p, place: v }); wait = false; if (run !== stanRun || !I.isConnected) return;
+    if (j && j.ok) { stan.scrollTop = 0; meetPage(p, { ...d, place: v, mine: true, his: false, stage: j.both ? 'met' : 'agree' }, say); stan.focus({ preventScroll:true }); return; }
+    if (j && j.error === 'wrong_stage') { loadStan(p); return; }
+    btn.textContent = label; btn.removeAttribute('aria-busy'); $('#mtMsg').innerHTML = `<div class="alert">Не вдалося зберегти. Спробуй ще раз або напиши нам у ${WRITE}.</div>`;
+  });
+}
 async function loadStan(p) {
   const run = ++stanRun, body = $('#stBody'), say = (h, t, more = '') => { const had = body.contains(document.activeElement); body.innerHTML = `<h2 id="stH">${h}</h2><p class="lead">${t}</p>${more}`; if (had) stan.focus({ preventScroll:true }); };
   say('Відкриваємо оренду…', 'Це може тривати кілька секунд.');
   const d = await askScript({ action:'deal', ...p });
   if (run !== stanRun) return;
   if (!d) { say('Не вдалося завантажити', 'Перевір інтернет і спробуй ще раз.', '<button class="btn main" type="button" id="stAgain">Спробувати ще раз</button>'); $('#stAgain').onclick = () => loadStan(p); return; }
+  if (d.ok && /^meet/.test(p.k)) { meetPage(p, d, say); return; }
   if (!d.ok) { say('Посилання не працює', 'Відкрий його ще раз із листа повністю або напиши нам у ' + WRITE + '.'); return; }
   const info = `<div class="block"><div class="sum"><div><span>Книга</span><b>${esc(d.book)}</b></div><div><span>Дати</span><b>${esc(d.dates)}</b></div><div><span>Місто</span><b>${esc(d.city)}</b></div><div><span>Власник</span><b>${esc(d.owner)}</b></div><div><span>Читач</span><b>${esc(d.reader)}</b></div><div><span>Застава</span><b>${esc(d.deposit)} грн</b></div></div></div>`;
   const before = shots('Фото до передачі', d.beforeAt, d.before), lost = d.photoError ? '<div class="alert">Фото зараз не завантажилися. Онови сторінку за хвилину.</div>' : '';
