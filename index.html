@@ -1021,7 +1021,7 @@ body.lock .toast{bottom:92px}
     <div class="faq pol-box"><details id="polBox"><summary>Читати політику</summary>
     <div class="pol-grid">
       <div id="privacy-who"><h3>Хто обробляє дані</h3><p>Володілець персональних даних: проєкт RentARead (Гриценко Д. Д., м. Ужгород). Ми вирішуємо, які дані збирати й навіщо. З усіх питань: <a href="mailto:rentareadbooksua@gmail.com">rentareadbooksua@gmail.com</a>, <a href="tel:+380979970664">+380 97 997 06 64</a>, Instagram <a href="https://instagram.com/rentaread.books" target="_blank" rel="noopener">@rentaread.books</a>.</p></div>
-      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, адреса електронної пошти, номер телефону, нікнейм в Instagram (за бажанням), обрана книга й дати оренди. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: оцінка, а також текст, ім’я й місто, якщо ви їх вкажете. Публікуємо його лише за вашою згодою.</p></div>
+      <div id="privacy-data"><h3>Які дані ми збираємо</h3><p>Ім’я, адреса електронної пошти, номер телефону, нікнейм в Instagram (за бажанням), обрана книга й дати оренди. Із запитів на книгу, якої немає в каталозі: її назва й один ваш контакт. З відгуку: оцінка, а також текст та ім’я, якщо ви їх вкажете. Публікуємо його лише за вашою згодою.</p></div>
       <div id="privacy-goal"><h3>Мета обробки</h3><p>Дані використовуються виключно для виконання вашого замовлення — підтвердження бронювання, узгодження передачі книги, нагадування про терміни повернення та повернення застави. Контакт із запиту на книгу потрібен лише для відповіді на нього.</p><p><b>Підстави:</b> для оренди ми обробляємо дані, щоб укласти й виконати домовленість із вами, а для запиту на книгу й відгуку — за вашою згодою. Без пошти й телефону ми не зможемо підтвердити замовлення: на пошту надходять листи про нього, а телефон потрібен, щоб домовитися про зустріч.</p></div>
       <div id="privacy-store"><h3>Зберігання та доступ</h3><p>Замовлення зберігаються в Google Таблиці, до якої з людей має доступ лише команда проєкту. Сповіщення про нові заявки надходять на робочу пошту. Кабінет читача (пошта, ім’я, телефон, промокод) видаляємо на ваше прохання, кнопкою в кабінеті або через 12 місяців без входу. Дані завершених замовлень і запити на книги зберігаються в архіві протягом 12 місяців, після чого видаляються. Якщо ви раніше замовляли книгу поштою або надсилали заявку здати свою, ці дані зберігаємо так само, до 12 місяців, і видаляємо раніше на ваше прохання.</p></div>
       <div id="privacy-third"><h3>Кому передаються дані</h3><p>Ми не продаємо персональні дані. Промокод за реєстрацію надсилаємо одразу після неї, за повернення книги додаємо в лист про завершення оренди, а інші знижки й новини лише тим, хто сам це дозволив. Відмовитися можна будь-коли в кабінеті або листом до нас. Їх отримують лише ті, без кого сервіс не працює:</p><ul><li><b>Google</b> надає інфраструктуру й обробляє дані за нашим дорученням: Таблиці (замовлення, запити, відгуки), Диск (фото книг), Apps Script (приймає дані з форм сайту) і Gmail (листи).</li><li><b>GitHub (GitHub Pages)</b> розміщує сайт і, як будь-який хостинг, бачить IP-адресу та технічні дані браузера. Дані з форм туди не потрапляють.</li><li data-post hidden><b>Нова пошта або Укрпошта</b> отримує ім’я, телефон і відділення, якщо ви обрали доставку.</li><li data-own hidden><b>Власник і читач книги</b> отримують ім’я й контакти одне одного (пошту, телефон, нікнейм в Instagram, якщо його вказано) після підтвердження замовлення, щоб домовитися про зустріч.</li></ul><p>Сервери Google і GitHub можуть бути за межами України, зокрема в США та країнах ЄС. Якщо ми листуємося в Instagram, WhatsApp, Telegram або Viber, повідомлення обробляє також цей сервіс за своїми правилами.</p></div>
@@ -2584,7 +2584,7 @@ function openStan() {
 }
 /* ---------- відгук після оренди: #vidhuk-код-підпис. На сайт потрапляє лише після перевірки ---------- */
 const STARS = ['Погано', 'Так собі', 'Нормально', 'Добре', 'Чудово'];
-const RV_ERR = { bad_link: 'Посилання не працює. Відкрий його ще раз із листа повністю.', not_done: 'Відгук можна залишити після завершення оренди.' };
+const RV_ERR = { bad_link: 'Посилання не працює. Відкрий його ще раз із листа повністю.', not_done: 'Відгук можна залишити, коли книга вже в тебе.' };
 // замовлення з кількох книг: спершу питаємо скрипт, які саме книги оцінювати
 async function reviewMany(p) {
   const run = ++stanRun, body = $('#stBody');
@@ -2594,17 +2594,18 @@ async function reviewMany(p) {
   body.innerHTML = `<h2 id="stH">Форма не відкрилася</h2><p class="lead">${(d && RV_ERR[d.error]) || 'Немає відповіді. Спробуй ще раз.'}</p><button class="btn main" type="button" id="stAgain">Спробувати ще раз</button>`;
   $('#stAgain').onclick = () => reviewMany(p);
 }
-// #vidhuk: сюди веде QR-код із листочка в книзі, він один для всіх, тож спершу впізнаємо оренду
+// #vidhuk: сюди веде QR-код із листочка в книзі, він один для всіх, тож питаємо код замовлення
 function reviewFind() {
   const run = ++stanRun; let wait = false;
-  $('#stBody').innerHTML = `<h2 id="stH">Залишити відгук</h2><p class="lead">Впиши пошту й телефон із замовлення.</p><form class="block" id="kbForm" novalidate>${kbMail(me ? me.mail : '')}${kbPhone(me ? me.phone : '')}<button class="btn main" type="submit" id="kbSend">Далі</button><div id="kbMsg" role="status"></div></form>`;
+  $('#stBody').innerHTML = `<h2 id="stH">Залишити відгук</h2><form class="block" id="kbForm" novalidate><div class="field"><label for="rvCode">Код замовлення</label><input id="rvCode" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="1234567" aria-describedby="rvCodeHint"><div class="msg">У коді 7 цифр</div><p class="hint" id="rvCodeHint">7 цифр, вони є в темі кожного нашого листа.</p></div><button class="btn main" type="submit" id="kbSend">Далі</button><div id="kbMsg" role="status"></div></form>`;
   kbSoft();
   $('#kbForm').addEventListener('submit', async e => {
-    e.preventDefault(); if (wait || !kbCheck()) return; const b = $('#kbSend'); wait = true; b.textContent = 'Шукаємо…'; b.setAttribute('aria-busy', 'true');
-    const j = await sendOnce({ action:'reviewfind', mail: $('#kbMail').value.trim(), phone: $('#kbPhone').value.trim() }); wait = false; if (run !== stanRun) return;
+    e.preventDefault(); if (wait) return; const i = $('#rvCode'), c = i.value.replace(/\D/g, ''); if (c.length !== 7) { i.closest('.field').classList.add('err'); i.focus(); return; }
+    const b = $('#kbSend'); wait = true; b.textContent = 'Шукаємо…'; b.setAttribute('aria-busy', 'true');
+    const j = await sendOnce({ action:'reviewfind', c }); wait = false; if (run !== stanRun) return;
     if (j.ok) { stan.scrollTop = 0; reviewForm({ c: j.c, t: j.t }, j.books); return; }
     b.textContent = 'Далі'; b.removeAttribute('aria-busy');
-    $('#kbMsg').innerHTML = `<div class="alert" role="alert" style="margin-top:12px">${{ not_found: 'Не знайшли оренди з такою поштою й телефоном. Перевір, чи саме їх вказано в замовленні.', has_review: 'Відгук про цю оренду вже є. Дякуємо!', too_many: 'Забагато спроб. Спробуй за 10 хвилин.' }[j.error] || 'Немає відповіді. Спробуй ще раз.'}</div>`;
+    $('#kbMsg').innerHTML = `<div class="alert" role="alert" style="margin-top:12px">${{ not_found: 'Такого коду немає. Перевір цифри в листі.', not_done: 'Відгук можна залишити, коли книга вже в тебе.', has_review: 'Відгук про цю оренду вже є. Дякуємо!', too_many: 'Забагато спроб. Спробуй за 10 хвилин.' }[j.error] || 'Немає відповіді. Спробуй ще раз.'}</div>`;
   });
 }
 function reviewForm(p, titles = ['']) {
@@ -2614,8 +2615,7 @@ function reviewForm(p, titles = ['']) {
       ${titles.map((title, k) => `<div${many ? ' class="rv-b"' : ''} data-rv><fieldset class="field stars" id="${id('rvStars', k)}"><legend>${title ? `«${esc(title)}»` : 'Твоя оцінка книги'}</legend><div class="st-row">${STARS.map((t, i) => `<label><input type="radio" name="${id('rvStar', k)}" value="${i + 1}" aria-label="${i + 1} з 5, ${t.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}"/></svg></label>`).join('')}</div><output class="rvWord"></output><div class="msg">Обери від 1 до 5 зірочок</div></fieldset>
       <div class="field"><label for="${id('rvText', k)}">Кілька слів (необов’язково)</label><textarea id="${id('rvText', k)}" rows="${many ? 3 : 5}" maxlength="600" placeholder="Чим сподобалася книга, кому її порадиш, як пройшла оренда"></textarea></div></div>`).join('')}
       <div class="field"><label for="rvName">Ім’я для сайту (необов’язково)</label><input id="rvName" maxlength="60" autocomplete="given-name" aria-describedby="rvNameHint"><p class="hint" id="rvNameHint">Якщо не вкажеш, напишемо «Читач RentARead».</p></div>
-      <div class="field"><label for="rvCity">Місто (необов’язково)</label><input id="rvCity" maxlength="60" autocomplete="address-level2"></div>
-      <label class="agree" id="rvAgreeBox"><input type="checkbox" id="rvAgree"><span>Дозволяю показати на сайті мою оцінку, відгук, ім’я, місто й назву книги. <a href="#privacy">Політика конфіденційності</a></span></label>
+      <label class="agree" id="rvAgreeBox"><input type="checkbox" id="rvAgree"><span>Дозволяю показати на сайті мою оцінку, відгук, ім’я й назву книги. <a href="#privacy">Політика конфіденційності</a></span></label>
       <button class="btn main" type="submit" id="rvSend">Надіслати відгук</button><div id="rvMsg" role="status"></div></form>`;
   const N = $('#rvName'), A = $('#rvAgree'); let wait = false;
   const parts = [...body.querySelectorAll('[data-rv]')].map(box => ({ F: box.querySelector('.stars'), T: box.querySelector('textarea'), word: box.querySelector('.rvWord') }));
@@ -2627,7 +2627,7 @@ function reviewForm(p, titles = ['']) {
     parts.forEach((x, i) => x.F.classList.toggle('err', !val(x) && (!!x.T.value.trim() || (!i && !parts.some(val))))); $('#rvAgreeBox').classList.toggle('err', !A.checked);
     const bad = body.querySelector('.err input'); if (bad) { bad.focus(); toast(bad === A ? 'Постав позначку, щоб ми могли показати відгук' : 'Обери від 1 до 5 зірочок'); return; }
     const btn = $('#rvSend'), label = btn.textContent; wait = true; btn.textContent = 'Надсилаємо…'; btn.setAttribute('aria-busy', 'true');
-    const j = await send({ action:'review', ...p, ...(many ? { items: parts.map((x, i) => ({ i, stars: val(x), text: x.T.value.trim() })).filter(x => x.stars) } : { stars: val(parts[0]), text: parts[0].T.value.trim() }), name: N.value.trim(), city: $('#rvCity').value.trim(), agree: true });
+    const j = await send({ action:'review', ...p, ...(many ? { items: parts.map((x, i) => ({ i, stars: val(x), text: x.T.value.trim() })).filter(x => x.stars) } : { stars: val(parts[0]), text: parts[0].T.value.trim() }), name: N.value.trim(), agree: true });
     wait = false; if (!N.isConnected) return;
     if (j && j.ok) { stan.scrollTop = 0; body.innerHTML = '<h2 id="stH">Дякуємо за відгук!</h2><p class="lead">Ми прочитаємо його й покажемо на сайті. Передумаєш, напиши нам, і ми його приберемо.</p>'; stan.focus({ preventScroll:true }); return; }
     btn.textContent = label; btn.removeAttribute('aria-busy');
