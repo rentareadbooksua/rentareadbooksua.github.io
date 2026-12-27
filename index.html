@@ -278,7 +278,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .done.on{display:grid;grid-column:1/-1}
 #bkFlow{display:grid;gap:14px}
 #bkFlow[hidden]{display:none}
-.done .ic-fail{display:none}.done.fail .ic-ok{display:none}.done.fail .ic-fail{display:block;color:var(--busy)}
+.done .ic-fail{display:none}.done.fail .ic-fail{display:block;color:var(--busy)}
+.done.fail #doneOk,.done:not(.fail) :is(pre,.btn.ghost){display:none}
 .sh-body:has(.done.on) .info{display:none}
 .done pre{white-space:pre-wrap;text-align:left;background:var(--card);padding:14px;font:inherit;font-size:.9rem;width:100%;margin:0}
 .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);padding:12px 18px;z-index:80;transition:transform .3s;max-width:calc(100% - 28px);text-align:center;font-size:.92rem}
@@ -693,7 +694,10 @@ nav>.nav-dd:last-child .nav-sub{left:auto;right:0}
 .send.two .btn{padding-left:8px;padding-right:8px}
 .cart .grp{display:grid;gap:0;background:var(--card);border-radius:6px;padding:16px 18px}
 .cart .grp h3{margin:0;font-size:1.1rem}
-.cart .grp>p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.done.fail h2{font:inherit;font-weight:700;font-size:1.17em}
+.done.on:not(.fail){text-align:left;justify-items:stretch;gap:18px;width:100%;max-width:728px;margin:0 auto;padding:0}.done.on:not(.fail) h2{font-size:clamp(1.6rem,4.6vw,2.2rem)}
+.sh-body:has(.done.on:not(.fail)){padding-top:28px}
+.done .grp{background:var(--card);border-radius:6px;padding:16px 18px}.done .grp>p,.cart .grp>p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
 .cart #cartList{display:grid;gap:14px}
 .ci{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .grp h3+.ci,.grp>p+.ci{margin-top:12px}
@@ -1092,14 +1096,14 @@ body.lock .toast{bottom:92px}
       </div>
     </div>
     <div class="done" id="done">
-      <svg class="ic-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
       <svg class="ic-fail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>
-      <h3 id="doneH">Замовлення прийнято</h3>
+      <h2 id="doneH">Замовлення прийнято</h2>
       <p class="lead" id="doneP">Ми напишемо тобі на пошту протягом дня, щоб підтвердити дати й передачу.</p>
+      <div class="grp" id="doneOk"></div>
       <pre id="doneText"></pre>
       <a class="btn ghost" href="https://ig.me/m/rentaread.ua" target="_blank" rel="noopener">Є питання? Напиши в Direct</a>
       <button class="btn main retry" type="button" id="retryBtn">Спробувати ще раз</button>
-      <button class="btn main" type="button" id="againBtn">Забронювати ще одну книгу</button>
+      <button class="btn main" type="button" id="againBtn">До каталогу</button>
     </div>
   </div>
 </div>
@@ -1602,6 +1606,14 @@ function datesTaken(book, bookings) {
   $('#pickMsg').innerHTML = f ? `<div class="alert" role="alert">Ці дати щойно зайняли, тож замовлення не створено. Найближчі вільні: <b>${nice(start)} – ${nice(add(start, period - 1))}</b>. Якщо підходять, натисни «Замовити» ще раз або обери інші.</div>` : noDates();
   $('#pickMsg').scrollIntoView({ block:'center' });
 }
+// замовлення щойно прийнято: одразу закреслюємо його дати, навіть якщо його ще не підтверджено
+function booked(list, order, way) {
+  const per = [order.from, order.to].concat(way === 'post' ? ['p'] : []), keys = list.map(b => b.key).filter(Boolean);
+  books.filter(b => list.includes(b) || keys.includes(b.key)).forEach(b => { b.bookings = b.bookings.concat([per]); busyCache.delete(b); });
+  // і в каталозі, який браузер памʼятає між візитами
+  try { const j = JSON.parse(catText); j.books.forEach(b => { if (keys.includes(b.key)) (b.bookings = b.bookings || []).push(per); }); catText = JSON.stringify(j); localStorage.setItem(CAT_KEY, JSON.stringify({ at: Date.now(), url: ORDER_URL, text: catText })); } catch (e) {}
+  drawChips(); drawGrid();
+}
 // та сама книга в поточному списку: каталог міг оновитися, і старий об’єкт уже не з нього
 const liveBook = b => {
   if (books.includes(b)) return b;
@@ -1663,9 +1675,10 @@ function drawBagBtn() {
 $('#bagBtn').addEventListener('click', () => {
   if (sending || !start) return;
   const it = cartItem(cur);
-  if (it) { it.from = ds(start); it.days = period; saveCart(); openCart(); return; }
+  const was = moved && moved.b === cur && wayOf(cur) === 'post' ? { from: ds(moved.start), days: moved.period } : undefined;
+  if (it) { it.from = ds(start); it.days = period; it.was = was; saveCart(); openCart(); return; }
   if (cart.length >= CART_MAX) { toast(`У торбинці вже ${CART_MAX} книг, це найбільше за раз`); return; }
-  cart.push({ key: cur.key, title: cur.title, from: ds(start), days: period }); saveCart();
+  cart.push({ key: cur.key, title: cur.title, from: ds(start), days: period, was }); saveCart();
   toast(cart.length > 1 ? 'Книга в торбинці. Тепер можна оформити все разом' : 'Книга в торбинці. Обери ще одну або оформи замовлення');
 });
 // замовлення, на які поділиться торбинка
@@ -1691,6 +1704,7 @@ function sharedDates(own) {
 const BAD = { gone: 'Цієї книги вже немає в каталозі. Прибери її, щоб замовити решту.', price: 'Ціну цієї книги ще уточнюємо. Прибери її, щоб замовити решту.', busy: 'Ці дати вже недоступні. Обери інші або прибери книгу.' };
 const badText = (bad, b) => bad === 'early' ? `На ці дати книгу вже не встигнемо передати${wayOf(b) === 'post' ? ' поштою' : ''}. Найраніше: ${dayName(firstDay(wayOf(b)))}.` : bad === 'busy' && wayOf(b) === 'post' ? 'На ці дати поштою не вийде: книга не встигне приїхати або повернутися до наступного читача. Обери інші.' : BAD[bad];
 function drawCart() {
+  if (cartBox.classList.contains('fin')) { if (!cart.length) return; cartBox.classList.remove('fin'); } // «Замовлення прийнято» лишається, доки його не закриють
   const gs = cartGroups(), own = gs.filter(g => !g.owner), n = cart.length, k = gs.length;
   $('#cartRest').hidden = !n; $('#cartMore').hidden = !!n;
   if (!n) { $('#cartH').textContent = 'Торбинка порожня'; $('#cartLead').textContent = 'Обери книгу й дати та натисни «У торбинку».'; put('#cartList', ''); return; }
@@ -1722,7 +1736,7 @@ function openCart(push = true) {
   if (!cartOn()) cartBack = document.activeElement;
   const fromBook = sheet.classList.contains('on');
   $('#cartForm').append($('#flowForm')); $('#flowH').textContent = 'Як отримати';
-  $('#cartTop').innerHTML = ''; $('#toast').classList.remove('show');
+  cartBox.classList.remove('fin'); $('#cartTop').innerHTML = ''; $('#toast').classList.remove('show');
   if (fromBook) hideSheet(false);
   cartBox.classList.add('on'); document.body.classList.add('lock'); setInertSoon(cartBox); drawCart();
   toTop(cartBox); setTimeout(() => { if (cartOn() && !cartBox.contains(document.activeElement)) cartBox.focus({ preventScroll:true }); }, 230);
@@ -1749,7 +1763,7 @@ $('#cartList').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || sending) return;
   if (b.dataset.cdate) { openSheet(+b.dataset.cdate); $('#cal').scrollIntoView({ block:'center' }); return; }
   if (b.dataset.cdel) cart = cart.filter(x => x.key !== b.dataset.cdel);
-  if (b.dataset.csync) { const [d, n] = b.dataset.csync.split('|'); cart.forEach(x => { const k = books.find(y => y.key === x.key); if (k && !k.owner) { x.from = d; x.days = +n; } }); toast(cart.length > 1 ? 'Дати однакові: тепер це одне замовлення' : 'Дати змінено'); }
+  if (b.dataset.csync) { const [d, n] = b.dataset.csync.split('|'); cart.forEach(x => { const k = books.find(y => y.key === x.key); if (k && !k.owner) { if (post() && !x.was) x.was = { from: x.from, days: x.days }; else if (!post()) delete x.was; x.from = d; x.days = +n; } }); toast(cart.length > 1 ? 'Дати однакові: тепер це одне замовлення' : 'Дати змінено'); }
   saveCart(); $('#cartTop').innerHTML = ''; drawCart(); cartBox.focus({ preventScroll:true });
 });
 $('#cartSend').addEventListener('click', async () => {
@@ -1757,7 +1771,7 @@ $('#cartSend').addEventListener('click', async () => {
   const gs = cartGroups(), btn = $('#cartSend');
   if (gs.some(g => g.items.some(x => x.bad))) { toast('Спершу зміни дати або прибери позначену книгу'); cartBox.querySelector('.ci .alert')?.scrollIntoView({ behavior:'smooth', block:'center' }); return; }
   if (!check()) { const bad = cartBox.querySelector('.field.err input:not([type=radio]):not([hidden])'); bad.focus({ preventScroll:true }); bad.scrollIntoView({ block:'center' }); toast('Заповни позначені поля'); return; }
-  const who = reader(), delivery = post() ? postText() : 'Зустріч в Ужгороді', done = [];
+  const who = reader(), byPost = post(), delivery = byPost ? postText() : 'Зустріч в Ужгороді', done = [];
   sending = true; btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Надсилаємо…'; $('#cartTop').innerHTML = '';
   let fail = '';
   for (const g of gs) {
@@ -1771,7 +1785,7 @@ $('#cartSend').addEventListener('click', async () => {
     if (gs.length > 1) btn.textContent = `Надсилаємо ${done.length + 1} з ${gs.length}…`;
     const j = await send(order);
     if (order.promo && j && (j.ok || j.error === 'promo')) giftUsed();
-    if (j && j.ok) { done.push({ code: j.id, g }); delete cartKeys[sig]; cartDrop(g.items.map(x => x.b)); continue; }
+    if (j && j.ok) { done.push({ code: j.id, g }); delete cartKeys[sig]; booked(g.items.map(x => x.b), order, wayOf(g.items[0].b)); cartDrop(g.items.map(x => x.b)); continue; }
     const err = j && j.error, bad = g.items.find(x => x.b.key === (j && j.bookKey)) || g.items[0], t = `«${esc(bad.b.title)}»`;
     if (err === 'busy') { const nb = books.find(x => x.key === bad.b.key); if (nb) { nb.bookings = (Array.isArray(j.bookings) ? j.bookings : []).filter(x => Array.isArray(x) && x[0] && x[1]); busyCache.delete(nb); drawGrid(); } }
     if (err === 'early') tooEarly(j.first, wayOf(bad.b));
@@ -1781,13 +1795,14 @@ $('#cartSend').addEventListener('click', async () => {
     break;
   }
   sending = false; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy'); drawGrid();
-  const got = done.map(x => `<p><b>${x.code ? 'Код ' + esc(x.code) + ': ' : ''}${spanText(x.g.from, x.g.days)}</b><br>${x.g.items.map(y => `«${esc(y.b.title)}»`).join(', ')}</p>`).join('');
+  const got = done.map(x => doneCard(x.code, spanText(x.g.from, x.g.days), x.g.items.map(y => y.b.title))).join('');
   if (!cartOn()) { toast(fail ? (done.length ? 'Прийнято не все замовлення, перевір торбинку' : 'Замовлення не надіслано, перевір торбинку') : 'Замовлення прийнято'); return; }
   drawCart();
   if (fail) $('#cartTop').innerHTML = `${done.length ? `<div class="alert okk">Уже прийнято:${got}</div>` : ''}<div class="alert" role="alert">${done.length ? 'Решту не надіслано. ' : ''}${fail}</div>`;
   else {
+    cartBox.classList.add('fin'); $('#toast').classList.remove('show');
     $('#cartH').textContent = done.length > 1 ? `Прийнято ${done.length} ${ordersWord(done.length)}` : 'Замовлення прийнято';
-    $('#cartLead').textContent = `Ми напишемо на ${who.mail} протягом дня, щоб підтвердити дати й передачу.${gs.some(g => g.owner) || !post() ? ' Час і місце зустрічі уточнимо у WhatsApp, Telegram або Viber.' : ''} Якщо не бачиш наших листів, перевір «Спам».`;
+    $('#cartLead').textContent = doneLead(who.mail, !byPost || gs.some(g => g.owner));
     $('#cartTop').innerHTML = `<div class="grp">${got}</div>`;
   }
   cartBox.scrollTop = 0; cartBox.focus({ preventScroll:true });
@@ -2055,7 +2070,12 @@ function drawWay() {
 }
 // пошті треба більше часу, ніж зустрічі: якщо обрані дати вже не підходять, беремо найближчі й кажемо про це
 function wayChanged() {
-  if (cartOn()) { drawBag(); drawCart(); return; }
+  if (cartOn()) {
+    // дати змінили лише тому, що пошта не встигала: на зустріч знову ставимо ті, що читач обрав спершу
+    const back = post() ? [] : cart.filter(x => x.was), all = back.every(x => { const b = books.find(y => y.key === x.key); return b && fits(b, dayOf(x.was.from), x.was.days, 'meet'); });
+    if (back.length) { if (all) { back.forEach(x => { x.from = x.was.from; x.days = x.was.days; }); toast(`Повернули дати: ${spanText(dayOf(back[0].from), back[0].days)}`); } back.forEach(x => { delete x.was; }); saveCart(); }
+    drawBag(); drawCart(); return;
+  }
   if (!cur) return;
   const was = moved; moved = null; $('#pickMsg').innerHTML = '';
   if (was && was.b === cur && wayOf(cur) === 'meet' && fits(cur, was.start, was.period)) { start = was.start; period = was.period; view = new Date(start.getFullYear(), start.getMonth(), 1); pickEnd = false; hintKey = 'start'; }
@@ -2074,7 +2094,12 @@ function tick() {
   if (cartOn()) drawCart(); else if (cur && sheet.classList.contains('on') && !$('#bkFlow').hidden) syncSheet();
 }
 setInterval(tick, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); freshen(); } });
+let catAt = 0;
+async function freshen() {
+  if (feed !== 'ok' || sending || Date.now() - catAt < 12e4) return;
+  await loadCatalog(); if (sheet.classList.contains('on') && !sending && !$('#bkFlow').hidden && !$('#done').classList.contains('on')) syncSheet();
+}
 /* Скрипт відповів, що на ці дати передати вже не встигнемо (наприклад, у пристрої збитий годинник) */
 function tooEarly(first, way) { if (/^\d{4}-\d\d-\d\d$/.test(first || '')) minDay[way] = sd(first); drawChips(); drawGrid(); drawBag(); }
 
@@ -2135,6 +2160,9 @@ function reader() {
   return { name: $('#name').value.trim(), mail: $('#gmail').value.trim(), phone: $('#phone').value.trim(), nick: nick && '@' + nick };
 }
 const postText = () => document.querySelector('input[name=car]:checked').value + ': ' + $('#np').value.trim();
+// після замовлення: однаково для однієї книги й для торбинки
+const doneLead = (mail, meet) => `Ми напишемо на ${mail} протягом дня, щоб підтвердити дати й передачу.${meet ? ' Час і місце зустрічі уточнимо у WhatsApp, Telegram або Viber.' : ''} Якщо не бачиш наших листів, перевір «Спам».`;
+const doneCard = (code, dates, titles) => `<p><b>${code ? 'Код ' + esc(code) + ': ' : ''}${dates}</b><br>${titles.map(t => `«${esc(t)}»`).join(', ')}</p>`;
 async function sendOrder(btn) {
   if (sending) return;
   if (!hasPrice(cur)) { toast('Ціну цієї книги ще уточнюємо, замовити поки не можна'); return; }
@@ -2158,7 +2186,7 @@ async function sendOrder(btn) {
   const cut = giftCut(r); if (cut) order.promo = me.promo.code;
   const text = `📖 ${order.book}\n📅 ${order.dates} (${period} ${dayWord(period)})\n💰 Оренда ${r - cut} грн${cut ? ` (промокод −${cut} грн)` : ''} + застава ${dep} грн\n🚚 ${order.delivery}${order.pay ? (order.pay === 'cash' ? ', оплата готівкою' : ', оплата карткою') : ''}\n👤 ${[who.name, who.mail, who.phone, who.nick].filter(Boolean).join(', ')}`;
   const label = btn.textContent; sending = true; btn.textContent = 'Надсилаємо…'; btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-busy', 'true');
-  let ok = false, badGift = false, badWho = false, early = null, taken = null, gone = false, repriced = false; const book = cur;
+  let ok = false, badGift = false, badWho = false, early = null, taken = null, gone = false, repriced = false; const book = cur, way = wayOf(cur);
   if (ORDER_URL) {
     // Чекаємо справжньої відповіді скрипта: «ok» або {"ok":true}. Помилка чи збій = не прийнято.
     try {
@@ -2175,7 +2203,7 @@ async function sendOrder(btn) {
       if (j && j.error === 'busy') taken = j.bookings || [];
       if (j && (j.error === 'gone' || j.error === 'no_price')) gone = j.error;
       if (ok && j && j.id) order.code = j.id;
-      if (ok) { orderKey = null; cartDrop([book]); if (cut) giftUsed(); }
+      if (ok) { orderKey = null; booked([book], order, way); cartDrop([book]); if (cut) giftUsed(); }
     } catch {}
   }
   sending = false; btn.textContent = label; btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-busy');
@@ -2197,7 +2225,7 @@ async function sendOrder(btn) {
   $('#done').classList.toggle('fail', !ok);
   if (ok) {
     $('#doneH').textContent = 'Замовлення прийнято';
-    $('#doneP').textContent = (order.code ? `Код замовлення: ${order.code}. ` : '') + `Ми напишемо на ${who.mail} протягом дня, щоб підтвердити дати й передачу.${post() ? '' : ' Час і місце зустрічі уточнимо у WhatsApp, Telegram або Viber.'} Листи про стан замовлення приходитимуть сюди ж. Якщо не бачиш їх, перевір «Спам».`;
+    $('#doneP').textContent = doneLead(who.mail, !post()); $('#doneOk').innerHTML = doneCard(order.code, order.dates, [book.title]); $('#toast').classList.remove('show');
   } else {
     navigator.clipboard?.writeText('Привіт! Хочу забронювати:\n' + text).catch(() => {});
     $('#doneH').textContent = ORDER_URL ? 'Не вдалося надіслати' : 'Демо: замовлення ще не надсилається';
@@ -2360,7 +2388,7 @@ async function loadCatalog() {
     try { const r = await fetch(ORDER_URL + '?action=catalog', { cache:'no-store', signal: ctl.signal }); text = await r.text(); } finally { clearTimeout(tm); }
     const same = feed === 'old' && text === catText;
     if (same) feed = 'ok'; else { setCatalog(JSON.parse(text)); feed = 'ok'; showCatalog(); }
-    drawFeed(); catText = text;
+    drawFeed(); catText = text; catAt = Date.now();
     try { localStorage.setItem(CAT_KEY, JSON.stringify({ at: Date.now(), url: ORDER_URL, text })); } catch (e) {}
   } catch (e) { // таблиця недоступна: лишаємо те, що вже показали, і кажемо про це
     if (feed !== 'ok') { feed = 'fail'; if (blank) { blank = false; books = SEED; buildLib(); drawTiers(); drawOwn(); whyData(); } drawChips(); drawGrid(); L.active = -1; drawLib(); }
