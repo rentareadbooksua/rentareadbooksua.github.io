@@ -671,7 +671,6 @@ button:active:not(:disabled),.btn:active{transition:none}
 @media(max-width:899px){.sheet .sh-top{grid-template-columns:auto 1fr auto}.sh-top #cartLogo{justify-self:end}}
 header .bag{margin-left:0}header .bag:not([hidden])+.burger,header .me~.burger{margin-left:0}
 .me{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}.me svg{width:22px;height:22px}
-.me.on::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
 @media(max-width:479px){header .me{margin-left:auto}}@media(max-width:1079px){body.hasbag header .me{margin-left:auto}}@media(min-width:1080px) and (max-width:1199px){header #hdPick{display:none}}
 @media(max-width:359px){body:not(.hasbag) header .bag,body.hasbag header .me{display:none}body.hasbag header .bag{margin-left:auto}}
 .sum div>b{white-space:nowrap}
@@ -2144,7 +2143,7 @@ function meSave(v) {
   drawMe(); if (cartOn()) drawCart(); else if (cur && sheet.classList.contains('on')) drawSum();
 }
 function giftUsed() { if (me) meSave({ ...me, promo: null }); }
-function drawMe() { const a = $('#meLink'), own = !me && !!admTok; a.classList.toggle('on', !!me || own); a.href = own ? '#zamovlennia' : '#kabinet'; a.setAttribute('aria-label', own ? 'Замовлення' : me ? 'Мої оренди' : 'Увійти'); a.title = a.getAttribute('aria-label'); const m = $('#meMenu'); m.href = a.getAttribute('href'); m.textContent = a.title; }
+function drawMe() { const a = $('#meLink'), own = !me && !!admTok; a.href = own ? '#zamovlennia' : '#kabinet'; a.setAttribute('aria-label', own ? 'Замовлення' : me ? 'Мої оренди' : 'Увійти'); a.title = a.getAttribute('aria-label'); const m = $('#meMenu'); m.href = a.getAttribute('href'); m.textContent = a.title; }
 // заповнюємо лише порожні поля: те, що людина вже написала, не чіпаємо
 function meFill() { if (me) [['#name', me.name], ['#gmail', me.mail], ['#phone', me.phone], ['#contact', me.nick && '@' + me.nick]].forEach(([f, v]) => { if (v && !$(f).value.trim()) $(f).value = v; }); }
 $('#gmail').addEventListener('input', () => { if (me && me.promo) { if (cartOn()) drawCart(); else if (cur) drawSum(); } });
