@@ -684,7 +684,7 @@ header .bag{margin-left:0}header .bag:not([hidden])+.burger,header .me~.burger{m
 .kab-p{margin:0;color:var(--muted);overflow-wrap:anywhere}.kab-s{margin:0;font-size:.85rem;color:var(--muted)}.kab-s a{color:inherit}.kab-in{letter-spacing:.35em;font-size:1.4rem!important;text-align:center}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .kab-l{background:none;border:0;padding:6px 0;min-height:36px;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .kab-g{display:grid;gap:2px;padding:12px 14px;border-radius:6px;background:var(--ok-bg);color:var(--ok)}.kab-g b{font-size:1.1rem}.kab-g span{font-size:.88rem}
-.kab-o{list-style:none;margin:0;padding:0}.kab-o li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}.kab-o li:first-child{border-top:0;padding-top:0}.kab-o span{color:var(--muted);font-size:.92rem}.kab-o em{font-style:normal;font-weight:600;font-size:.92rem;color:var(--ok)}.kab-o em.off{color:var(--muted)}
+.kab-o{list-style:none;margin:0;padding:0}.kab-o li{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}.kab-o li:first-child{border-top:0;padding-top:0}.kab-o span{color:var(--muted);font-size:.92rem}.kab-o em{font-style:normal;font-weight:600;font-size:.92rem;color:var(--ok)}.kab-o em.off{color:var(--muted)}.kab-o .kab-l{justify-self:start;font-size:.92rem}
 #stan .kab-d{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0 0;margin:0}.kab-d summary{font-size:.95rem;font-weight:600;padding:4px 0;cursor:pointer}.kab-d>:not(summary){margin-top:10px!important}
 .kab-f{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:.9rem;color:var(--muted)}.kab-f span{overflow:hidden;text-overflow:ellipsis}
 /* порожня торбинка: «Обрати книгу»; щойно є книга, на її місці торбинка */
@@ -2683,7 +2683,7 @@ async function loadMe() {
 }
 function meShow(v) {
   stanRun++; stan.scrollTop = 0; const body = $('#stBody'), on = v.orders.filter(o => !o.done), old = v.orders.filter(o => o.done);
-  const row = o => `<li><b>${o.books.map(esc).join('<br>')}</b><span>${esc(o.dates)}</span><em${o.done ? ' class="off"' : ''}>${esc(o.status)}</em></li>`;
+  const row = o => `<li><b>${o.books.map(esc).join('<br>')}</b><span>${esc(o.dates)}</span><em${o.done ? ' class="off"' : ''}>${esc(o.status)}</em>${o.open ? `<button type="button" class="kab-l" data-kcancel="${esc(o.id)}">Скасувати</button>` : ''}</li>`;
   body.innerHTML = `${kabHead('Мої оренди')}
     ${v.promo ? `<div class="kab-g"><b>−${esc(v.promo.pct)}% на оренду</b><span>Промокод ${esc(v.promo.code)} додасться сам</span></div>` : ''}
     ${on.length ? `<ul class="kab-o">${on.map(row).join('')}</ul>` : '<p class="kab-p">Зараз немає активних оренд.</p>'}
@@ -2693,6 +2693,13 @@ function meShow(v) {
   stan.focus({ preventScroll:true });
   $('#kbNews').onchange = async e => { const b = e.target, want = b.checked, j = await rd({ op:'news', on: want }); if (!j.ok) b.checked = !want; toast(j.ok ? 'Збережено' : 'Не вдалося зберегти, спробуй ще раз'); };
   $('#kbOut').onclick = () => { meSave(null); ['#name', '#gmail', '#phone', '#contact'].forEach(f => { $(f).value = ''; }); meLogin(); };
+  body.querySelectorAll('[data-kcancel]').forEach(b => { b.onclick = async () => {
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Точно скасувати?'; return; }
+    if (b.disabled) return; b.disabled = true; b.textContent = 'Скасовуємо…'; const run = stanRun, j = await rd({ op:'cancel', id: b.dataset.kcancel });
+    if (j.me) { loadCatalog(); if (run === stanRun) { meKeep(j, me.tok); meShow(j.me); } toast(j.ok ? 'Замовлення скасовано' : 'Замовлення вже підтверджено. Щоб скасувати, напиши нам'); return; }
+    if (run !== stanRun) return; if (j.error === 'login') { meSave(null); meLogin('Увійди ще раз.'); return; }
+    b.disabled = false; delete b.dataset.sure; b.textContent = 'Скасувати'; toast('Не вдалося скасувати, спробуй ще раз');
+  }; });
   $('#kbDel').onclick = async e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Точно видалити? Промокод зникне'; return; }
     const j = await rd({ op:'del' }); if (j.ok || j.error === 'login') { meSave(null); closeStan(); toast('Кабінет видалено'); } else toast('Не вдалося видалити, спробуй ще раз'); };
 }
