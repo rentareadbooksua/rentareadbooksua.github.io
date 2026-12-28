@@ -154,6 +154,10 @@ header .btn{margin-left:auto;min-height:42px;padding:0 16px}
 .pill{position:absolute;left:8px;top:8px;z-index:3;font-size:.74rem;font-weight:700;padding:4px 9px;background:var(--ok-bg);color:var(--ok)}
 .pill.busy{background:var(--busy-bg);color:var(--busy)}
 .book h3{font-size:1.12rem;line-height:1.2}
+/* назва книги відкриває її сторінку, як і обкладинка */
+.tl{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;padding:0;margin:0;max-width:100%;overflow-wrap:anywhere}
+.lcap .tl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:hover){.tl:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
 .book .au{color:var(--muted);font-size:.9rem}
 .book .pr{font-weight:800}
 .book .pr small{font-weight:500;color:var(--muted)}
@@ -1443,7 +1447,7 @@ function drawGrid() {
   list.sort((a, c) => (key[sort](a) - key[sort](c)) || 0);
   const items = list.length ? list.map(({ b, s, all, here, face, main }) => { const ok = hasPrice(b), inBag = all.map(cartItem).find(Boolean); return `<article class="book">
       <button class="cv" type="button" data-open="${b.id}" aria-label="${ok ? 'Забронювати' : 'Про книгу'} «${esc(main.title)}»"><span class="pill${s.wait ? ' wait' : s.free && !s.soon ? '' : ' busy'}">${esc(s.pill)}</span>${cover(face)}</button>
-      <div><h3>${esc(main.title)}</h3><div class="au">${esc(main.author)}</div>${ratingLine(main)}<div class="ge">${esc(main.genre)}${langs(here).length ? ` · Мова: ${esc(langs(here).join(' / ').toLowerCase())}` : ''}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div>${trs(here).length ? `<div class="ge">Переклад: ${esc(trs(here).join(' / '))}</div>` : ''}${(w => w && `<div class="place">${w}</div>`)(whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all))}${inBag ? `<div class="inbag">✓ У торбинці: ${spanText(dayOf(inBag.from), inBag.days)}</div>` : ''}</div>
+      <div><h3><button class="tl" type="button" data-open="${b.id}">${esc(main.title)}</button></h3><div class="au">${esc(main.author)}</div>${ratingLine(main)}<div class="ge">${esc(main.genre)}${langs(here).length ? ` · Мова: ${esc(langs(here).join(' / ').toLowerCase())}` : ''}${cond(here).length ? ` · Стан: ${esc(cond(here).join(' / ').toLowerCase())}` : ''}</div>${trs(here).length ? `<div class="ge">Переклад: ${esc(trs(here).join(' / '))}</div>` : ''}${(w => w && `<div class="place">${w}</div>`)(whereLines(fSrc ? all.filter(b => fromSrc(b, fSrc)) : all))}${inBag ? `<div class="inbag">✓ У торбинці: ${spanText(dayOf(inBag.from), inBag.days)}</div>` : ''}</div>
       <div class="pr">${ok ? priceLines(here) : '<span class="dep">Ціну уточнюємо</span>'}</div>
       ${s.free ? '' : `<div class="when">${s.d ? 'Доступна з ' + s.d.getDate() + ' ' + MSH[s.d.getMonth()] : 'Дати уточнюй у нас'}</div>`}
       ${inBag ? '<button class="btn ghost" type="button" data-cart>До торбинки</button>' : `<button class="btn ${ok && s.free && !s.soon ? 'main' : 'ghost'}" type="button" data-open="${b.id}">${!ok ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>`}
@@ -1509,7 +1513,7 @@ function drawLib() {
   }
   if (best !== null && best !== L.active) {
     L.active = best; if (blank) { $('#lcap').innerHTML = '<div><h3>Відкриваємо бібліотеку…</h3></div>'; return; } const b = books.find(x => x.id === best), s = status(b);
-    $('#lcap').innerHTML = `<div><span class="w${s.free && !s.soon ? '' : ' no'}">${esc(s.pill)}</span><h3>${esc(b.title)}</h3><small>${esc(b.author)}${b.pub ? ' · ' + esc(pubName(b.pub)) + '<br>' : ' · '}${hasPrice(b) ? rentOf(b, 14) + ' грн / 14 днів' : 'ціну уточнюємо'}</small></div><button class="btn main" type="button" data-open="${b.id}">${!hasPrice(b) ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>`;
+    $('#lcap').innerHTML = `<div><span class="w${s.free && !s.soon ? '' : ' no'}">${esc(s.pill)}</span><h3><button class="tl" type="button" data-open="${b.id}">${esc(b.title)}</button></h3><small>${esc(b.author)}${b.pub ? ' · ' + esc(pubName(b.pub)) + '<br>' : ' · '}${hasPrice(b) ? rentOf(b, 14) + ' грн / 14 днів' : 'ціну уточнюємо'}</small></div><button class="btn main" type="button" data-open="${b.id}">${!hasPrice(b) ? 'Про книгу' : s.free && !s.soon ? 'Забронювати' : 'Обрати дати'}</button>`;
   }
 }
 const lstep = d => { lWake(); L.idle = 5000; L.spin = 60000; const base = L.target ?? Math.round(L.rot / LST) * LST; L.target = base + d * LST; };
@@ -1725,7 +1729,7 @@ function drawCart() {
   const sum = g => g.items.filter(x => !x.bad).reduce((t, x) => { t.rent += rentOf(x.b, g.days); t.dep += depositOf(x.b); return t; }, { rent: 0, dep: 0 });
   const late = own.some(g => g.items.some(x => x.bad === 'busy' || x.bad === 'early')), sync = own.length > 1 || late ? sharedDates(own) : [];
   put('#cartList', gs.map((g, i) => `<section class="grp"><h3>${k > 1 ? `Замовлення ${i + 1}: ` : ''}${spanText(g.from, g.days)}, ${g.days}&nbsp;${dayWord(g.days)}</h3>${g.owner ? `<p>З рук у руки, місто ${esc(g.city)}. Книгу передає власник, ${esc(g.owner)}, тому це окреме замовлення.</p>` : ''}`
-    + g.items.map(({ it, b, bad }) => `<div class="ci">${b ? cover(b) : '<div></div>'}<div><b>${esc(b ? b.title : it.title)}</b>${b ? `<small>${esc(b.author)}</small>` : ''}${bad ? `<div class="alert">${badText(bad, b)}</div>` : `<small>Оренда ${rentOf(b, it.days)} грн, застава ${depositOf(b)} грн</small>`}
+    + g.items.map(({ it, b, bad }) => `<div class="ci">${b ? cover(b) : '<div></div>'}<div><b>${b ? `<button class="tl" type="button" data-open="${b.id}">${esc(b.title)}</button>` : esc(it.title)}</b>${b ? `<small>${esc(b.author)}</small>` : ''}${bad ? `<div class="alert">${badText(bad, b)}</div>` : `<small>Оренда ${rentOf(b, it.days)} грн, застава ${depositOf(b)} грн</small>`}
       <div class="ci-a">${b && bad !== 'price' ? `<button type="button" data-cdate="${b.id}" aria-label="Змінити дати: ${esc(b.title)}">Змінити дати</button>` : ''}<button type="button" data-cdel="${esc(it.key)}" aria-label="Прибрати: ${esc(b ? b.title : it.title)}">Прибрати</button></div></div></div>`).join('') + '</section>').join('')
     + (own.length > 1 ? `<div class="hintbox"><p><b>${own.length < k ? 'У книг RentARead дати різні' : 'Дати різні'}, тому це ${own.length} ${ordersWord(own.length)} і ${own.length} ${own.length > 4 ? 'передач' : 'передачі'}.</b> ${sync.length ? 'Зроби дати однаковими, і все піде одним замовленням:' : 'Спільних вільних дат для цих книг поки немає.'}</p>${sync.map(([d, len]) => `<button class="btn ghost" type="button" data-csync="${ds(d)}|${len}">Усі книги на ${spanText(d, len)}</button>`).join('')}</div>` : late && sync.length ? `<div class="hintbox"><p><b>Найближчі дати, які підходять:</b></p>${sync.slice(0, 1).map(([d, len]) => `<button class="btn ghost" type="button" data-csync="${ds(d)}|${len}">${spanText(d, len)}</button>`).join('')}</div>` : ''));
   $('#dlRadio').hidden = !POST_ON || !own.length; $('#fPost').hidden = !post(); drawWay();
@@ -1772,7 +1776,7 @@ $('#cartMore').addEventListener('click', cartHome);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && cartOn()) closeCart(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-bag],[data-cart]') && !sending) openCart(); });
 $('#cartList').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || sending) return;
+  const b = e.target.closest('button'); if (!b || sending || b.dataset.open) return;
   if (b.dataset.cdate) { openSheet(+b.dataset.cdate); $('#cal').scrollIntoView({ block:'center' }); return; }
   if (b.dataset.cdel) cart = cart.filter(x => x.key !== b.dataset.cdel);
   if (b.dataset.csync) { const [d, n] = b.dataset.csync.split('|'); cart.forEach(x => { const k = books.find(y => y.key === x.key); if (k && !k.owner) { if (post() && !x.was) x.was = { from: x.from, days: x.days }; else if (!post()) delete x.was; x.from = d; x.days = +n; } }); toast(cart.length > 1 ? 'Дати однакові: тепер це одне замовлення' : 'Дати змінено'); }
@@ -2282,7 +2286,7 @@ $('#retryBtn').addEventListener('click', () => {
 });
 $('#againBtn').addEventListener('click', () => { closeSheet(); $('#catalog').scrollIntoView({ behavior:'smooth' }); });
 
-document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) openSheet(+o.dataset.open); });
+document.addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o && !(sending && cartOn())) openSheet(+o.dataset.open); });
 // згорнуте питання, політика чи форма: розгортаємо, коли на них ведуть
 const openAt = d => { const box = d.closest('details') || (d.id === 'privacy' ? $('#polBox') : d.id === 'wish' ? $('#wishBox') : null); if (box) box.open = true; };
 // посилання на правила з форми: закриваємо сторінку книги й відкриваємо потрібне питання
